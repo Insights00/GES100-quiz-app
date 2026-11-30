@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GES 111 — Use of English & Use of Library · UniPort</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070711;
+  --surface: #0f0f1c;
+  --card: #141420;
+  --border: #1f1f32;
+  --accent: #7c6aff;
+  --accent2: #9b6aff;
+  --green: #00dfa2;
+  --coral: #ff6a7c;
+  --amber: #ffd166;
+  --text: #eaeaf5;
+  --muted: #5a5a78;
+  --muted2: #8080a0;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── AMBIENT LIGHT ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 35% at 10% -5%, rgba(124,106,255,.14), transparent 60%),
+    radial-gradient(ellipse 45% 30% at 90% 100%, rgba(0,223,162,.08), transparent 55%),
+    radial-gradient(ellipse 40% 25% at 85% 15%, rgba(255,106,124,.06), transparent 50%);
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 22px;
+  background: rgba(7,7,17,.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: .02em;
+  flex-shrink: 0;
+}
+.nav-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(124,106,255,.4); }
+
+/* ── SECTIONS BASE ── */
+section { position: relative; z-index: 1; }
+
+/* ── HERO ── */
+.hero {
+  padding: 60px 22px 50px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.7); }
+}
+.eyebrow-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+
+/* Split course title — the main design statement */
+.hero-disciplines {
+  margin-bottom: 10px;
+}
+.discipline-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  line-height: 1;
+}
+.discipline-row + .discipline-row { margin-top: 6px; }
+.disc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+.disc-label {
+  font-size: clamp(36px, 9vw, 54px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.disc-label.english { color: var(--text); }
+.disc-label.library {
+  background: linear-gradient(135deg, var(--accent) 20%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-course-code {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .1em;
+  margin-top: 10px;
+  padding-left: 46px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted2);
+  margin-top: 24px;
+  max-width: 420px;
+}
+
+/* Stats pills */
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 16px;
+}
+.stat-pill-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.stat-pill-label {
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 12px;
+  padding: 14px 26px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(124,106,255,.42); }
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 22px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-ghost:hover { border-color: var(--muted2); color: var(--text); }
+
+/* ── DIVIDER ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 22px;
+}
+
+/* ── SPLIT PANELS (the two courses) ── */
+.panels {
+  padding: 48px 22px;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.panel-top-bar {
+  height: 3px;
+}
+.panel-top-bar.english { background: linear-gradient(90deg, var(--coral), var(--amber)); }
+.panel-top-bar.library { background: linear-gradient(90deg, var(--accent), var(--green)); }
+.panel-inner { padding: 22px 20px; }
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.panel-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.panel-icon.english { background: rgba(255,106,124,.1); }
+.panel-icon.library { background: rgba(124,106,255,.1); }
+.panel-name {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.panel-code {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .1em;
+}
+.panel-count {
+  text-align: right;
+  flex-shrink: 0;
+}
+.panel-count-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+}
+.panel-count-num.english { color: var(--coral); }
+.panel-count-num.library { color: var(--accent); }
+.panel-count-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.panel-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted2);
+  margin-bottom: 16px;
+}
+.panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.panel-tag {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--muted2);
+}
+
+/* ── HOW IT WORKS ── */
+.how {
+  padding: 48px 22px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  letter-spacing: -.01em;
+}
+.section-sub {
+  font-size: 14px;
+  color: var(--muted2);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.step {
+  display: flex;
+  gap: 18px;
+  position: relative;
+}
+.step + .step { margin-top: 0; }
+.step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 36px;
+}
+.step-index {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.step-line {
+  flex: 1;
+  width: 1px;
+  background: var(--border);
+  margin: 6px 0;
+  min-height: 32px;
+}
+.step:last-child .step-line { display: none; }
+.step-content {
+  padding-bottom: 28px;
+  flex: 1;
+}
+.step-content:last-child { padding-bottom: 0; }
+.step-heading {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  margin-top: 7px;
+}
+.step-text {
+  font-size: 13px;
+  color: var(--muted2);
+  line-height: 1.6;
+}
+
+/* ── FEATURES GRID ── */
+.features {
+  padding: 48px 22px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 32px;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 16px;
+  transition: border-color .2s;
+}
+.feature-card:hover { border-color: rgba(124,106,255,.35); }
+.feature-icon {
+  font-size: 24px;
+  margin-bottom: 10px;
+  display: block;
+}
+.feature-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.feature-desc {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.55;
+}
+/* Wide card spanning full width */
+.feature-card.wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.feature-card.wide .feature-icon { margin-bottom: 0; font-size: 28px; }
+.feature-card.wide .feature-body { flex: 1; }
+
+/* ── SCORE PREVIEW ── */
+.score-preview {
+  padding: 0 22px 48px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.score-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.score-card-header {
+  background: linear-gradient(135deg, rgba(124,106,255,.15), rgba(0,223,162,.08));
+  border-bottom: 1px solid var(--border);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.score-card-title { font-size: 16px; font-weight: 700; }
+.score-card-sub { font-size: 12px; color: var(--muted2); margin-top: 2px; }
+.score-emoji { font-size: 36px; }
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+.score-cell {
+  background: var(--card);
+  padding: 18px 14px;
+  text-align: center;
+}
+.score-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.score-num.green { color: var(--green); }
+.score-num.coral { color: var(--coral); }
+.score-num.amber { color: var(--amber); }
+.score-lbl {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ── UNIVERSITY BADGE ── */
+.uni-section {
+  padding: 0 22px 56px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.uni-badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.uni-crest {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #003d1f, #00622e);
+  border: 2px solid rgba(0,100,50,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.uni-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.uni-sub {
+  font-size: 12px;
+  color: var(--muted2);
+}
+.uni-tag {
+  margin-left: auto;
+  background: rgba(0,223,162,.08);
+  border: 1px solid rgba(0,223,162,.2);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: .08em;
+  flex-shrink: 0;
+}
+
+/* ── FINAL CTA ── */
+.final-cta {
+  padding: 56px 22px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+.final-cta-title {
+  font-size: clamp(28px, 7vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.final-cta-title span {
+  background: linear-gradient(135deg, var(--accent), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.final-cta-sub {
+  font-size: 14px;
+  color: var(--muted2);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.final-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.btn-primary.large {
+  padding: 16px 36px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.final-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+.footer-link {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s;
+}
+.footer-link:hover { color: var(--text); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 420px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-card.wide { flex-direction: column; align-items: flex-start; }
+  .feature-card.wide .feature-icon { margin-bottom: 8px; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+  .uni-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-dot { animation: none; opacity: 1; }
+  .btn-primary:hover, .nav-cta:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">111</div>
+    <span class="nav-title">GES · UniPort</span>
+  </a>
+  <a href="#quiz" class="nav-cta">Start Quiz</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    <span class="eyebrow-text">University of Port Harcourt · 2024/2025</span>
+  </div>
+
+  <div class="hero-disciplines">
+    <div class="discipline-row">
+      <span class="disc-num">01</span>
+      <span class="disc-label english">Use of English</span>
+    </div>
+    <div class="discipline-row">
+      <span class="disc-num">02</span>
+      <span class="disc-label library">Use of Library</span>
+    </div>
+  </div>
+  <div class="hero-course-code">GES 111 · General Studies</div>
+
+  <p class="hero-sub">
+    250 exam questions across both GES 111 disciplines. Practice at your pace, spot your weak areas, and walk into that exam ready.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-pill">
+      <span class="stat-pill-num">250</span>
+      <span class="stat-pill-label">Total Questions</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-pill-num">2</span>
+      <span class="stat-pill-label">Sections</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-pill-num">Free</span>
+      <span class="stat-pill-label">No sign-up needed</span>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#quiz" class="btn-primary">
+      <span>▶</span> Start Practising
+    </a>
+    <a href="#sections" class="btn-ghost">See what's covered</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SECTION PANELS -->
+<section class="panels" id="sections">
+  <div class="panel-label">What you're studying</div>
+
+  <div class="panel">
+    <div class="panel-top-bar english"></div>
+    <div class="panel-inner">
+      <div class="panel-header">
+        <div>
+          <div class="panel-icon english">✍️</div>
+        </div>
+        <div style="flex:1; padding-left:12px;">
+          <div class="panel-name">Use of English</div>
+          <div class="panel-code">GES 111 · Section A</div>
+        </div>
+        <div class="panel-count">
+          <div class="panel-count-num english">150</div>
+          <div class="panel-count-label">questions</div>
+        </div>
+      </div>
+      <p class="panel-desc">Grammar, tense, comprehension, sentence construction, and academic writing conventions tested across progressive difficulty levels.</p>
+      <div class="panel-tags">
+        <span class="panel-tag">Tense & Agreement</span>
+        <span class="panel-tag">Sentence Structure</span>
+        <span class="panel-tag">Active / Passive Voice</span>
+        <span class="panel-tag">Comprehension</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-top-bar library"></div>
+    <div class="panel-inner">
+      <div class="panel-header">
+        <div>
+          <div class="panel-icon library">📚</div>
+        </div>
+        <div style="flex:1; padding-left:12px;">
+          <div class="panel-name">Use of Library</div>
+          <div class="panel-code">GES 111 · Section B</div>
+        </div>
+        <div class="panel-count">
+          <div class="panel-count-num library">100</div>
+          <div class="panel-count-label">questions</div>
+        </div>
+      </div>
+      <p class="panel-desc">Library systems, classification schemes (Dewey, LC, UDC), the Donald E.U. Ekong Library, and research skills for university study.</p>
+      <div class="panel-tags">
+        <span class="panel-tag">Dewey Decimal</span>
+        <span class="panel-tag">LC Classification</span>
+        <span class="panel-tag">Ekong Library</span>
+        <span class="panel-tag">Research Skills</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-eyebrow">How it works</div>
+  <h2 class="section-title">Quiz yourself in minutes</h2>
+  <p class="section-sub">No downloads, no account required. Open the app and go.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-left">
+        <div class="step-index">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-heading">Pick a section</div>
+        <p class="step-text">Choose Use of English, Use of Library, or run both together for a full GES 111 session.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-index">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-heading">Set your round</div>
+        <p class="step-text">Decide how many questions and minutes you want. Short sharp drills or a full timed mock — your call.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-index">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-heading">Answer and learn</div>
+        <p class="step-text">Get instant feedback on each question. Wrong answers are saved for a corrections review at the end.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-index">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-heading">Review your score</div>
+        <p class="step-text">See your score, accuracy, and which questions tripped you up. Retry the ones you missed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-eyebrow">Features</div>
+  <h2 class="section-title">Built for exam season</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⏱️</span>
+      <div class="feature-name">Timed Mode</div>
+      <p class="feature-desc">Set your own countdown. Train under exam pressure and build speed.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔁</span>
+      <div class="feature-name">Corrections Review</div>
+      <p class="feature-desc">Every wrong answer collected at the end so you can study your mistakes.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎯</span>
+      <div class="feature-name">Score Tracking</div>
+      <p class="feature-desc">See accuracy, correct count, and time used after each session.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌙</span>
+      <div class="feature-name">Dark Interface</div>
+      <p class="feature-desc">Easy on the eyes for late-night study sessions.</p>
+    </div>
+    <div class="feature-card wide">
+      <span class="feature-icon">📱</span>
+      <div class="feature-body">
+        <div class="feature-name">Works on any device</div>
+        <p class="feature-desc">Fully mobile-optimised. Practice on your phone between classes, on a tablet in the library, or on your laptop at home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE PREVIEW -->
+<section class="score-preview">
+  <div class="score-card">
+    <div class="score-card-header">
+      <span class="score-emoji">🔥</span>
+      <div>
+        <div class="score-card-title">What your results look like</div>
+        <div class="score-card-sub">Instant breakdown after every session</div>
+      </div>
+    </div>
+    <div class="score-grid">
+      <div class="score-cell">
+        <div class="score-num green">18</div>
+        <div class="score-lbl">Correct</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-num coral">4</div>
+        <div class="score-lbl">Wrong</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-num amber">82%</div>
+        <div class="score-lbl">Score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- UNIVERSITY BADGE -->
+<section class="uni-section" style="padding-top: 40px;">
+  <div class="uni-badge">
+    <div class="uni-crest">🎓</div>
+    <div>
+      <div class="uni-name">University of Port Harcourt</div>
+      <div class="uni-sub">Faculty of General Studies · GES 111</div>
+    </div>
+    <div class="uni-tag">2024 / 2025</div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="quiz">
+  <h2 class="final-cta-title">
+    Stop reading.<br><span>Start practising.</span>
+  </h2>
+  <p class="final-cta-sub">
+    250 questions. No login. Free. The exam won't wait — neither should you.
+  </p>
+  <div class="final-actions">
+    <a href="./index.html" class="btn-primary large">
+      <span>▶</span> Open the Quiz App
+    </a>
+    <span class="final-note">Works instantly in your browser · No app to install</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">GES 111 · UniPort · 2024</span>
+  <div class="footer-links">
+    <a href="#sections" class="footer-link">Sections</a>
+    <a href="#quiz" class="footer-link">Start Quiz</a>
+  </div>
+</footer>
+
+</body>
+</html>
