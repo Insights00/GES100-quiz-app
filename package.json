@@ -1,5 +1,6 @@
 {
-  "name": "ges-quiz-app",
-  "version": "2.0.0",
-  "description": "GES 111 Quiz App - University of Port Harcourt"
+  "name": "passges",
+  "version": "1.0.0",
+  "description": "GES 111 exam preparation platform for UNIPORT Year 1 students",
+  "homepage": "https://passges.vercel.app"
 }

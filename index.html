@@ -1,1147 +1,1129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GES Quiz App</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0b0b13;--surface:#12121c;--card:#181824;--border:#252535;
-  --accent:#7c6aff;--a2:#ff6a7c;--green:#00dfa2;--yellow:#ffd166;
-  --text:#eaeaf5;--muted:#636380;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(ellipse 80% 50% at 15% -10%,rgba(124,106,255,.12),transparent),
-    radial-gradient(ellipse 60% 40% at 85% 110%,rgba(255,106,124,.08),transparent)
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PassGES — GES 111 Exam Prep for UNIPORT Students</title>
 
-/* ── SCREENS ── */
-.scr{display:none;position:relative;z-index:1;min-height:100vh;flex-direction:column}
-.scr.on{display:flex}
+  <!-- Nunito ExtraBold from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
 
-/* ══ LOGIN ══ */
-#pLogin{align-items:center;justify-content:center;padding:20px}
-.loginBox{
-  width:100%;max-width:400px;
-  background:var(--card);border:1px solid var(--border);border-radius:22px;
-  padding:38px 30px;position:relative;overflow:hidden;
-  animation:fadeUp .45s ease
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-.loginBox::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--a2))}
-.appBrand{
-  display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;
-  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent)
-}
-.appBrand::before{content:'';width:16px;height:2px;background:var(--accent)}
-.loginTitle{
-  font-size:28px;font-weight:800;line-height:1.1;margin-bottom:8px;
-  background:linear-gradient(135deg,#fff 20%,var(--accent) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
-}
-.loginSub{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:28px}
-.field{margin-bottom:15px}
-.field label{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.field input{
-  width:100%;background:var(--surface);border:1.5px solid var(--border);
-  border-radius:11px;padding:13px 15px;
-  font-family:'Syne',sans-serif;font-size:14px;color:var(--text);
-  outline:none;transition:border-color .2s
-}
-.field input::placeholder{color:var(--muted)}
-.field input:focus{border-color:var(--accent)}
-.field input.bad{border-color:var(--a2)}
-.errMsg{font-size:12px;color:var(--a2);margin-top:5px;display:none}
-.errMsg.on{display:block}
-.bigBtn{
-  width:100%;background:linear-gradient(135deg,var(--accent),#9b6aff);
-  border:none;border-radius:12px;padding:15px;margin-top:8px;
-  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;
-  cursor:pointer;transition:all .2s;letter-spacing:.02em
-}
-.bigBtn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(124,106,255,.42)}
-.switchLine{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
-.switchLine a{color:var(--accent);cursor:pointer;font-weight:700}
+  <style>
+    /* =============================================
+       TOKENS
+    ============================================= */
+    :root {
+      --navy:        #10294B;
+      --navy-dark:   #0A1E37;
+      --navy-mid:    #1A3A6B;
+      --gold:        #F5B800;
+      --gold-dark:   #D9A400;
+      --white:       #FFFFFF;
+      --off-white:   #F5F7FA;
+      --text-muted:  #8898AA;
+      --border:      rgba(16,41,75,0.12);
 
-/* ══ HOME ══ */
-#pHome{align-items:center;justify-content:center;padding:20px;gap:0}
-.homeInner{width:100%;max-width:460px;display:flex;flex-direction:column;gap:14px}
+      --font-heading: 'Nunito', sans-serif;
+      --font-body:    'MADE TOMMY', 'Inter', 'Segoe UI', system-ui, sans-serif;
 
-.topBar{display:flex;align-items:center;justify-content:space-between}
-.topBrand{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--accent)}
-.userChip{
-  display:flex;align-items:center;gap:8px;
-  background:var(--card);border:1px solid var(--border);border-radius:100px;
-  padding:5px 5px 5px 13px
-}
-.userEmail{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
-  max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.logoutBtn{
-  background:rgba(255,106,124,.1);border:1px solid rgba(255,106,124,.25);
-  border-radius:100px;padding:4px 11px;font-family:'DM Mono',monospace;
-  font-size:10px;color:var(--a2);cursor:pointer;transition:all .15s
-}
-.logoutBtn:hover{background:rgba(255,106,124,.2)}
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
 
-.homeCard{
-  background:var(--card);border:1px solid var(--border);border-radius:20px;
-  padding:26px 22px;position:relative;overflow:hidden
-}
-.homeCard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--green))}
-.greeting{font-size:22px;font-weight:800;margin-bottom:4px}
-.greetSub{color:var(--muted);font-size:13px;margin-bottom:20px}
+      --shadow-card: 0 2px 16px rgba(16,41,75,0.08);
+      --shadow-btn:  0 4px 14px rgba(245,184,0,0.35);
 
-.statsRow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.sPill{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:100px;padding:6px 14px;
-  font-family:'DM Mono',monospace;font-size:11px;
-  display:flex;align-items:center;gap:6px
-}
-.sPill b{color:var(--accent);font-weight:700}
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
-.sectionLabel{
-  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:10px;
-  display:flex;align-items:center;gap:8px
-}
-.sectionLabel::after{content:'';flex:1;height:1px;background:var(--border)}
+    *, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
 
-.secTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
-.secTab{
-  background:var(--surface);border:1.5px solid var(--border);border-radius:12px;
-  padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s
-}
-.secTab:hover{border-color:var(--accent)}
-.secTab.on{background:rgba(124,106,255,.1);border-color:var(--accent)}
-.secIcon{font-size:20px;margin-bottom:4px}
-.secName{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.secTab.on .secName{color:var(--accent)}
+    html { scroll-behavior: smooth; }
 
-.setupGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.setupField label{display:block;font-size:10px;font-weight:700;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.setupField input{
-  width:100%;background:var(--surface);border:1.5px solid var(--border);
-  border-radius:10px;padding:11px;
-  font-family:'DM Mono',monospace;font-size:20px;font-weight:700;
-  color:var(--text);outline:none;transition:border-color .2s;text-align:center
-}
-.setupField input:focus{border-color:var(--accent)}
-.setupField .hint{font-size:10px;color:var(--muted);margin-top:5px;text-align:center}
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.btnGroup{display:flex;flex-direction:column;gap:9px}
-.btn{
-  border-radius:12px;padding:14px 18px;font-family:'Syne',sans-serif;
-  font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;
-  display:flex;align-items:center;justify-content:center;gap:8px;border:none
-}
-.btnPrimary{background:linear-gradient(135deg,var(--accent),#9b6aff);color:#fff}
-.btnPrimary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(124,106,255,.4)}
-.btnYellow{background:rgba(255,209,102,.08);border:1.5px solid rgba(255,209,102,.3)!important;color:var(--yellow)}
-.btnYellow:hover{background:rgba(255,209,102,.16)}
-.btnGhost{background:var(--card);border:1px solid var(--border)!important;color:var(--text)}
-.btnGhost:hover{border-color:var(--muted)!important}
+    /* =============================================
+       TYPOGRAPHY SCALE
+    ============================================= */
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
 
-/* ══ QUIZ ══ */
-#pQuiz{padding:0}
-.quizHdr{
-  position:sticky;top:0;z-index:10;
-  background:rgba(11,11,19,.94);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-  padding:14px 17px;display:flex;align-items:center;gap:13px
-}
-.backBtn{
-  background:none;border:1px solid var(--border);border-radius:8px;
-  width:35px;height:35px;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;color:var(--muted);font-size:16px;flex-shrink:0;transition:all .15s
-}
-.backBtn:hover{color:var(--text);border-color:var(--muted)}
-.quizMeta{flex:1}
-.quizSection{font-size:11px;font-weight:700;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--muted)}
-.quizProgress{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);margin-top:2px}
-.timerPill{
-  background:var(--surface);border:1.5px solid var(--border);border-radius:9px;
-  padding:6px 12px;font-family:'DM Mono',monospace;font-size:14px;font-weight:700;
-  color:var(--text);min-width:65px;text-align:center;transition:all .3s
-}
-.timerPill.warn{border-color:var(--yellow);color:var(--yellow)}
-.timerPill.danger{border-color:var(--a2);color:var(--a2);animation:pulse .5s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+    h3 { font-size: 1.15rem; }
 
-.progBar{height:3px;background:var(--border)}
-.progFill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .35s}
+    p { max-width: 62ch; }
 
-.quizBody{
-  flex:1;padding:20px 17px;display:flex;flex-direction:column;gap:15px;
-  max-width:680px;margin:0 auto;width:100%
-}
-.questionCard{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;
-  padding:24px 20px;position:relative;overflow:hidden;animation:slideIn .3s ease
-}
-@keyframes slideIn{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
-.questionCard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--a2))}
-.qLabel{
-  font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);
-  letter-spacing:.1em;text-transform:uppercase;margin-bottom:13px;
-  display:flex;align-items:center;gap:8px
-}
-.qTagBadge{background:rgba(124,106,255,.13);border-radius:4px;padding:2px 8px;font-size:9px}
-.qText{font-size:15px;font-weight:600;line-height:1.7;color:var(--text)}
+    a { text-decoration: none; color: inherit; }
 
-.optionsGrid{display:flex;flex-direction:column;gap:9px}
-.optBtn{
-  background:var(--surface);border:1.5px solid var(--border);border-radius:12px;
-  padding:13px 16px;text-align:left;cursor:pointer;transition:all .2s;
-  display:flex;align-items:flex-start;gap:11px;
-  font-family:'Syne',sans-serif;font-size:14px;color:var(--text);line-height:1.55;
-  animation:optAppear .25s ease both
-}
-.optBtn:nth-child(1){animation-delay:.04s}
-.optBtn:nth-child(2){animation-delay:.09s}
-.optBtn:nth-child(3){animation-delay:.14s}
-.optBtn:nth-child(4){animation-delay:.19s}
-@keyframes optAppear{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
-.optBtn:hover:not(:disabled):not(.correct):not(.wrong){
-  border-color:var(--accent);background:rgba(124,106,255,.07);transform:translateX(4px)
-}
-.optBtn:disabled{cursor:default}
-.optLetter{
-  width:26px;height:26px;border-radius:7px;background:var(--border);flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'DM Mono',monospace;font-size:11px;font-weight:600;
-  transition:all .2s;margin-top:1px
-}
-.optBtn.correct{border-color:var(--green);background:rgba(0,223,162,.08)}
-.optBtn.correct .optLetter{background:var(--green);color:#000}
-.optBtn.wrong{border-color:var(--a2);background:rgba(255,106,124,.08)}
-.optBtn.wrong .optLetter{background:var(--a2);color:#fff}
+    img, svg { display: block; }
 
-.navRow{display:flex;gap:10px}
-.nextBtn{
-  flex:1;background:linear-gradient(135deg,var(--accent),#9b6aff);border:none;
-  border-radius:12px;padding:14px;
-  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;
-  cursor:pointer;transition:all .2s;
-  display:flex;align-items:center;justify-content:center;gap:8px
-}
-.nextBtn:hover{box-shadow:0 6px 22px rgba(124,106,255,.38)}
-.nextBtn:disabled{opacity:.28;cursor:not-allowed;box-shadow:none;transform:none!important}
+    /* =============================================
+       LAYOUT HELPERS
+    ============================================= */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-/* ══ RESULTS ══ */
-#pResults{align-items:center;padding:22px;padding-top:30px}
-.resultsWrap{width:100%;max-width:500px;display:flex;flex-direction:column;gap:13px}
-.resultsHero{
-  background:var(--card);border:1px solid var(--border);border-radius:20px;
-  padding:30px 24px;text-align:center;position:relative;overflow:hidden
-}
-.resultsHero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--green))}
-.resEmoji{font-size:52px;margin-bottom:14px}
-.resTitle{font-size:26px;font-weight:800;margin-bottom:7px}
-.resSub{color:var(--muted);font-size:13px;margin-bottom:24px;line-height:1.5}
-.resGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.resBox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 10px}
-.resNum{font-size:24px;font-weight:800;margin-bottom:3px}
-.resNum.g{color:var(--green)}.resNum.r{color:var(--a2)}.resNum.y{color:var(--yellow)}
-.resLbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+    section { padding: 80px 0; }
 
-/* ══ CORRECTIONS ══ */
-#pCorr{padding:0}
-.corrHdr{
-  position:sticky;top:0;z-index:10;background:rgba(11,11,19,.94);
-  backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
-  padding:14px 17px;display:flex;align-items:center;gap:13px
-}
-.corrHdrTitle{flex:1;font-size:15px;font-weight:700}
-.corrHdrCount{font-family:'DM Mono',monospace;font-size:11px;color:var(--a2)}
-.corrBody{
-  padding:17px;display:flex;flex-direction:column;gap:13px;
-  max-width:680px;margin:0 auto;width:100%
-}
-.corrItem{
-  background:var(--card);border:1px solid var(--border);border-radius:16px;
-  overflow:hidden;animation:fadeUp .3s ease both
-}
-.corrItem:nth-child(1){animation-delay:.02s}
-.corrItem:nth-child(2){animation-delay:.05s}
-.corrItem:nth-child(3){animation-delay:.08s}
-.corrItem:nth-child(4){animation-delay:.11s}
-.corrItem:nth-child(5){animation-delay:.14s}
-.corrTop{padding:16px 18px 12px;border-bottom:1px solid var(--border)}
-.corrQNum{
-  font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);
-  letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px;
-  display:flex;align-items:center;gap:7px
-}
-.corrQTag{background:rgba(124,106,255,.12);border-radius:4px;padding:2px 7px;font-size:9px}
-.corrQ{font-size:14px;font-weight:600;line-height:1.65;color:var(--text)}
-.corrOpts{padding:13px 18px;display:flex;flex-direction:column;gap:7px}
-.corrOpt{
-  border-radius:9px;padding:10px 13px;font-size:13px;line-height:1.55;
-  display:flex;align-items:flex-start;gap:10px
-}
-.corrLetter{
-  width:23px;height:23px;border-radius:5px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'DM Mono',monospace;font-size:10px;font-weight:700;margin-top:1px
-}
-.corrOpt.cWrong{background:rgba(255,106,124,.08);border:1px solid rgba(255,106,124,.22);color:var(--a2)}
-.corrOpt.cWrong .corrLetter{background:var(--a2);color:#fff}
-.corrOpt.cRight{background:rgba(0,223,162,.08);border:1px solid rgba(0,223,162,.22);color:var(--green)}
-.corrOpt.cRight .corrLetter{background:var(--green);color:#000}
-.corrOpt.cNeutral{background:var(--surface);border:1px solid var(--border);color:var(--muted)}
-.corrOpt.cNeutral .corrLetter{background:var(--border)}
-.unanswNote{
-  margin:0 18px 14px;padding:9px 13px;
-  background:var(--surface);border:1px solid var(--border);border-radius:8px;
-  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)
-}
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
 
-/* TOAST */
-.toastEl{
-  position:fixed;bottom:22px;left:50%;
-  transform:translateX(-50%) translateY(70px);
-  z-index:999;background:var(--card);border:1px solid var(--green);
-  border-radius:100px;padding:10px 22px;
-  font-family:'DM Mono',monospace;font-size:12px;color:var(--green);
-  white-space:nowrap;opacity:0;transition:all .3s ease;pointer-events:none
-}
-.toastEl.on{transform:translateX(-50%) translateY(0);opacity:1}
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-gold:hover { background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(245,184,0,0.4); }
 
-@media(max-width:390px){
-  .loginBox{padding:28px 18px}
-  .homeCard{padding:22px 16px}
-}
-</style>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    .btn-outline-navy {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+      opacity: 0.75;
+      transition: opacity 0.15s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-login {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      opacity: 0.8;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .btn-nav-login:hover { background: var(--off-white); opacity: 1; }
+
+    .btn-nav-cta {
+      font-size: 0.88rem;
+      padding: 9px 20px;
+    }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 20px 24px 24px;
+      gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--navy);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu .mobile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .mobile-menu .btn { width: 100%; justify-content: center; }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      background: var(--navy);
+      padding: 96px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle geometric accent — a single tilted rectangle, not a gradient wash */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -80px;
+      width: 420px;
+      height: 420px;
+      border: 2px solid rgba(245,184,0,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      width: 180px;
+      height: 180px;
+      border: 2px solid rgba(255,255,255,0.05);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(245,184,0,0.15);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(245,184,0,0.3);
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 54ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .hero-demo-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+    }
+    .hero-demo-note::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.9rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* =============================================
+       FEATURES
+    ============================================= */
+    .features { background: var(--off-white); }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      color: rgba(16,41,75,0.6);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 52px;
+      max-width: 56ch;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(16,41,75,0.07);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .feature-card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .feature-card p {
+      color: rgba(16,41,75,0.6);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      max-width: none;
+    }
+
+    /* =============================================
+       HOW IT WORKS
+    ============================================= */
+    .how-it-works { background: var(--white); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 52px;
+      position: relative;
+    }
+
+    /* connector line */
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: calc(12.5% + 22px);
+      right: calc(12.5% + 22px);
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--border) 0, var(--border) 8px, transparent 8px, transparent 16px);
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .step h3 {
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 0.85rem;
+      color: rgba(16,41,75,0.58);
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 18ch;
+    }
+
+    /* =============================================
+       PRICING
+    ============================================= */
+    .pricing { background: var(--navy); }
+    .pricing .section-label { color: rgba(245,184,0,0.7); }
+    .pricing .section-heading { color: var(--white); }
+    .pricing .section-sub { color: rgba(255,255,255,0.55); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 760px;
+    }
+
+    .pricing-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      background: var(--white);
+      border-color: var(--white);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    .pricing-plan {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 20px;
+    }
+    .pricing-card.featured .pricing-plan { color: var(--text-muted); }
+
+    .pricing-price {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+    .pricing-card.featured .pricing-price { color: var(--navy); }
+
+    .pricing-note {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 28px;
+    }
+    .pricing-card.featured .pricing-note { color: var(--text-muted); }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .pricing-card.featured .pricing-features li { color: rgba(16,41,75,0.8); }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pricing-card.featured .pricing-features li::before { color: var(--navy); }
+
+    .pricing-free-note {
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.82rem;
+      margin-top: 24px;
+      max-width: 760px;
+    }
+    .pricing-free-note strong { color: rgba(255,255,255,0.65); }
+
+    .coupon-hint {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 10px;
+      font-style: italic;
+    }
+    .pricing-card.featured .coupon-hint { color: var(--text-muted); }
+
+    /* =============================================
+       FAQ
+    ============================================= */
+    .faq { background: var(--off-white); }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 720px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .faq-question .faq-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+      color: var(--navy);
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 0.9rem;
+      color: rgba(16,41,75,0.65);
+      line-height: 1.7;
+      max-width: none;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer {
+      background: var(--navy-dark);
+      padding: 52px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand .nav-logo { font-size: 1.25rem; color: var(--white); }
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 10px;
+      max-width: 30ch;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.15s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-disclaimer {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.22);
+      max-width: 56ch;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .steps::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 60px 0; }
+      .hero { padding: 72px 0 60px; }
+      .hero-stats { gap: 24px; }
+
+      .nav-links, .nav-actions { display: none; }
+      .nav-toggle { display: flex; }
+
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+
+      .hero-cta-group .btn { width: 100%; justify-content: center; }
+
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="toastEl" id="toastEl"></div>
 
-<!-- ══════════════ LOGIN ══════════════ -->
-<div id="pLogin" class="scr on">
-  <div class="loginBox">
-    <div class="appBrand">GES Quiz App</div>
-    <div class="loginTitle" id="authTitle">Welcome Back 👋</div>
-    <div class="loginSub"  id="authSub">Sign in to save and track your quiz progress on this device.</div>
+  <!-- ===========================
+       NAVBAR
+  =========================== -->
+  <header>
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">Pass<span>GES</span></a>
 
-    <div class="field" id="nameField" style="display:none">
-      <label>Your Name</label>
-      <input type="text" id="inName" placeholder="e.g. Great"/>
-      <div class="errMsg" id="nameErr">Please enter your name.</div>
-    </div>
-    <div class="field">
-      <label>Email Address</label>
-      <input type="email" id="inEmail" placeholder="you@uniport.edu.ng" autocomplete="email"/>
-      <div class="errMsg" id="emailErr">Please enter a valid email address.</div>
-    </div>
-    <button class="bigBtn" onclick="doAuth()">Continue →</button>
-    <div class="switchLine">
-      <span id="swTxt">New here?</span>
-      <a onclick="toggleMode()" id="swLink"> Create account</a>
-    </div>
-  </div>
-</div>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
 
-<!-- ══════════════ HOME ══════════════ -->
-<div id="pHome" class="scr">
-  <div class="homeInner">
-    <div class="topBar">
-      <div class="topBrand">GES Quiz App</div>
-      <div class="userChip">
-        <div class="userEmail" id="chipEmail">—</div>
-        <button class="logoutBtn" onclick="doLogout()">Logout</button>
-      </div>
-    </div>
-
-    <div class="homeCard">
-      <div class="greeting">Hi, <span id="greetName">Student</span>! 👋</div>
-      <div class="greetSub">250 questions · GES 111 / 100 · Uniport</div>
-
-      <div class="statsRow">
-        <div class="sPill">Total <b>250</b></div>
-        <div class="sPill">Failed <b id="stFail">0</b></div>
-        <div class="sPill">Best <b id="stBest">—</b></div>
-        <div class="sPill">Quizzes <b id="stCount">0</b></div>
-      </div>
-
-      <div class="sectionLabel">Section</div>
-      <div class="secTabs">
-        <div class="secTab on" onclick="pickSection('all',this)">
-          <div class="secIcon">📚</div><div class="secName">All</div>
+        <div class="nav-actions">
+          <a href="/app/" class="btn-nav-login">Log in</a>
+          <a href="/app/" class="btn btn-gold btn-nav-cta">Get Started</a>
         </div>
-        <div class="secTab" onclick="pickSection('english',this)">
-          <div class="secIcon">📝</div><div class="secName">English</div>
-        </div>
-        <div class="secTab" onclick="pickSection('library',this)">
-          <div class="secIcon">📖</div><div class="secName">Library</div>
-        </div>
-      </div>
 
-      <div class="sectionLabel">Setup</div>
-      <div class="setupGrid">
-        <div class="setupField">
-          <label>Questions</label>
-          <input type="number" id="inQCount" value="20" min="1" max="250"/>
-          <div class="hint">Max: <span id="maxQLabel">250</span></div>
-        </div>
-        <div class="setupField">
-          <label>Time (mins)</label>
-          <input type="number" id="inTime" value="20" min="1" max="180"/>
-          <div class="hint">1 – 180 mins</div>
-        </div>
-      </div>
-
-      <div class="btnGroup">
-        <button class="btn btnPrimary" onclick="startQuiz(false)">▶ Start Quiz</button>
-        <button class="btn btnYellow" id="retryBtn" onclick="startQuiz(true)" style="display:none">
-          🔄 Retry Failed — <span id="retryCount">0</span> questions
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
-    </div>
-  </div>
-</div>
+    </nav>
 
-<!-- ══════════════ QUIZ ══════════════ -->
-<div id="pQuiz" class="scr">
-  <div class="quizHdr">
-    <button class="backBtn" onclick="confirmQuit()">←</button>
-    <div class="quizMeta">
-      <div class="quizSection" id="qSection">Quiz</div>
-      <div class="quizProgress" id="qProgress">Q 1 / 20</div>
-    </div>
-    <div class="timerPill" id="timerPill">00:00</div>
-  </div>
-  <div class="progBar"><div class="progFill" id="progFill" style="width:0%"></div></div>
-
-  <div class="quizBody">
-    <div class="questionCard">
-      <div class="qLabel" id="qLabel">Q1 <span class="qTagBadge">English</span></div>
-      <div class="qText"  id="qText"></div>
-    </div>
-    <div class="optionsGrid" id="optionsGrid"></div>
-    <div class="navRow">
-      <button class="nextBtn" id="nextBtn" onclick="goNext()" disabled>Next →</button>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════ RESULTS ══════════════ -->
-<div id="pResults" class="scr">
-  <div class="resultsWrap">
-    <div class="resultsHero">
-      <div class="resEmoji" id="resEmoji">🎉</div>
-      <div class="resTitle" id="resTitle">Quiz Complete!</div>
-      <div class="resSub"   id="resSub"></div>
-      <div class="resGrid">
-        <div class="resBox"><div class="resNum g" id="resCorrect">0</div><div class="resLbl">Correct</div></div>
-        <div class="resBox"><div class="resNum r" id="resWrong">0</div><div class="resLbl">Wrong</div></div>
-        <div class="resBox"><div class="resNum y" id="resScore">0%</div><div class="resLbl">Score</div></div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <div class="mobile-actions">
+        <a href="/app/" class="btn btn-outline-navy">Log in</a>
+        <a href="/app/" class="btn btn-gold">Get Started</a>
       </div>
     </div>
-    <div class="btnGroup">
-      <button class="btn btnPrimary" onclick="showCorrections()">📋 View Corrections</button>
-      <button class="btn btnYellow"  id="retryFromResult" onclick="startQuiz(true)" style="display:none">🔄 Retry Failed Questions</button>
-      <button class="btn btnGhost"   onclick="goHome()">← New Quiz</button>
-    </div>
-  </div>
-</div>
+  </header>
 
-<!-- ══════════════ CORRECTIONS ══════════════ -->
-<div id="pCorr" class="scr">
-  <div class="corrHdr">
-    <button class="backBtn" onclick="showPage('pResults')">←</button>
-    <div class="corrHdrTitle">Corrections</div>
-    <div class="corrHdrCount" id="corrCount"></div>
-  </div>
-  <div class="corrBody" id="corrBody"></div>
-</div>
-<script>
-/* ═══════════════════════════════════════════════════════
-   250 QUESTIONS — ALL VERIFIED AGAINST WORKBOOK
-   ═══════════════════════════════════════════════════════ */
-const QUESTIONS=[
-  // ── SECTION A: COMMUNICATION IN ENGLISH (Q1–Q150) ──
-  {id:1,s:'english',t:'The boys __________ together on Saturdays.',o:['playing','play','plays','played'],a:1},
-  {id:2,s:'english',t:'Everybody __________ preparing for the New Year celebration.',o:['were','are','will','is'],a:3},
-  {id:3,s:'english',t:'Anita __________ too much.',o:['talking','talks','talk','is talk'],a:1},
-  {id:4,s:'english',t:"Tom shook Linda's hand, embraced her and __________.",o:['she was kissed','she received his kiss','kissed her','she got a kiss from him'],a:2},
-  {id:5,s:'english',t:'Last year Uncle Dan told me he __________ my relative.',o:['was','is','were','used to be'],a:0},
-  {id:6,s:'english',t:'Jack __________ dirty jobs for Chief Gogo.',o:['do','dos','does','doing'],a:2},
-  {id:7,s:'english',t:'He has __________ my friend since 1989.',o:['being','be','been','to be'],a:2},
-  {id:8,s:'english',t:'The girl __________ I fell in love with is exquisitely beautiful.',o:['who','which','whose','whom'],a:3},
-  {id:9,s:'english',t:'__________ been long since we started lectures.',o:["Its","Its'","I'ts","It's"],a:3},
-  {id:10,s:'english',t:'Each time one is emotional, __________ makes wrong decisions.',o:['they','he','one','we'],a:2},
-  {id:11,s:'english',t:'The Vice-Chancellor plays a ROUND of golf at the Port Harcourt Polo Club on Fridays. The underlined word "round" is:',o:['Preposition','Adverb','Noun','Verb'],a:2},
-  {id:12,s:'english',t:'The four downtown girls sat ROUND a table, chattering excitedly. The underlined word "round" is:',o:['Adjective','Preposition','Adverb','Verb'],a:1},
-  {id:13,s:'english',t:'Many reckless motorists ROUND a bend at an alarming speed. The underlined word "round" is:',o:['Adverb','Pronoun','Noun','Verb'],a:3},
-  {id:14,s:'english',t:"I only allow my children to play with ROUND objects so that they don't injure themselves. The underlined word \"round\" is:",o:['Adjective','Noun','Preposition','Interjection'],a:0},
-  {id:15,s:'english',t:'The lecturer assigned David to MAN the cleaning project. The underlined word "man" is:',o:['Noun','Verb','Adverb','Adjective'],a:1},
-  {id:16,s:'english',t:'The newly wedded lady complains that her husband is not MAN enough. The underlined word "man" is:',o:['Adjective','Preposition','Verb','Noun'],a:0},
-  {id:17,s:'english',t:'MANNING a project that lacks team coordination can be quite DEMANDING. The two underlined words are:',o:['Verb/verb','Noun/noun','Verb/adjective','Noun/verb'],a:2},
-  {id:18,s:'english',t:'Benita WATERS her garden every day, even when she knows that we have a WATER problem in this estate. The underlined words are:',o:['Noun/noun','Verb/noun','Noun/verb','Verb/adjective'],a:1},
-  {id:19,s:'english',t:'Today it is an IN thing for a man to propose a woman IN public. The underlined words (in/in) are:',o:['Preposition/adjective','Adjective/preposition','Adverb/verb','Preposition/preposition'],a:1},
-  {id:20,s:'english',t:'Please get ready, once her father moves OUT, we will move IN. The underlined words (out/in) are:',o:['Preposition/preposition','Adverb/preposition','Adverb/adverb','Preposition/adverb'],a:2},
-  {id:21,s:'english',t:'What about __________ eighty naira you owe me?',o:['them','those','that','these'],a:2},
-  {id:22,s:'english',t:'Everybody in this club knows __________ right and obligations.',o:['them',"everybody's",'our','his/her'],a:3},
-  {id:23,s:'english',t:'Either the thief or his accusers __________ lying.',o:['is','was',"wasn't",'are'],a:3},
-  {id:24,s:'english',t:'Either his accusers or the thief __________ lying.',o:['were','are',"weren't",'was'],a:3},
-  {id:25,s:'english',t:'The guard often takes the dog with __________ on patrol duty.',o:['himself','him','us','them'],a:0},
-  {id:26,s:'english',t:'Jones and Mark drove to Twilight Night Club but __________ suggested that they should go home.',o:['he','he/she','one','the latter'],a:3},
-  {id:27,s:'english',t:'In order to boost __________ waning reputation, the company sent canvassers to Mile One market.',o:['their','its',"it's",'his'],a:1},
-  {id:28,s:'english',t:'The young herdsmen now sitting in the waiting room with other patients __________ complained of blurry vision last week.',o:['has','have',"hasn't",'had'],a:1},
-  {id:29,s:'english',t:'Many undergraduate students __________ term papers to on the spot tests and quizzes.',o:['prefers','prefer','want','like'],a:1},
-  {id:30,s:'english',t:'The jury __________ divided on what verdict to give the accused.',o:['was','were','have','have been'],a:0},
-  {id:31,s:'english',t:'__________ and __________ will be blamed for the error.',o:['You/myself','Myself/yourself','You/I','I/yourself'],a:2},
-  {id:32,s:'english',t:'__________ did it themselves.',o:['Musa and me','Okon and yourself','Musa and Okon','Okon and herself'],a:2},
-  {id:33,s:'english',t:'The rice was prepared by __________.',o:['Ourselves','Yourself','Us','We'],a:2},
-  {id:34,s:'english',t:'Our parents and __________ were thoroughly abused by the urchins.',o:['Ourselves','we','us','me'],a:2},
-  {id:35,s:'english',t:'I completely disagree __________ you on that point.',o:['about','with','on','for'],a:1},
-  {id:36,s:'english',t:'Now, let us agree __________ what to do.',o:['on','with','for','as'],a:0},
-  {id:37,s:'english',t:'The fire burnt __________ the main building but also the adjoining barn.',o:['only','just','not only','both'],a:2},
-  {id:38,s:'english',t:'Bridget started this course before us; __________ she earned the lowest score.',o:['since','and','if','yet'],a:3},
-  {id:39,s:'english',t:'His father is a wealthy man ...he lives like a prince. Choose the correct conjunction:',o:['but','and','when','yet'],a:1},
-  {id:40,s:'english',t:'His father is a wealthy man ...he lives like a pauper. Choose the correct conjunction:',o:['but','and','when','so'],a:0},
-  {id:41,s:'english',t:'"He landed a deal that is worth a fortune." This means:',o:['He fell on a deal that is high','He secured a transaction that will give him a lot of money','He crashed a deal that involves a large amount of money','He wasted an expensive deal'],a:1},
-  {id:42,s:'english',t:'"Grandpa laces his brandy with milk." This means:',o:['Grandpa ties his brandy together with milk','Grandpa preserves his lace in brandy and milk','Grandpa places his milk on top of milk','Grandpa mixes his brandy with milk'],a:3},
-  {id:43,s:'english',t:"'Tough times don't last.' This means:",o:['Unbreakable seasons are short','Dried weather is seasonal','Difficult periods are temporal','Time slots are short'],a:2},
-  {id:44,s:'english',t:'"I enjoy strong coffee." This means:',o:['I enjoy coffee that has rich flavour','I enjoy thick coffee','I enjoy soft coffee','I enjoy hot coffee'],a:0},
-  {id:45,s:'english',t:'"People who prioritize their careers over family hardly build good relationships." This means:',o:['People who have jobs hardly make good husbands or wives','Jobless men and women hardly make good spouses','People who put careers above family often have difficulties in relationships','Women who have highly placed jobs hardly make good wives'],a:2},
-  {id:46,s:'english',t:'The underlined words are adjectives EXCEPT:',o:['He is a member of a distinguished family','She has always distinguished herself in her job',"It's my honour to welcome the distinguished ladies and gentlemen",'The distinguished senator has arrived'],a:1},
-  {id:47,s:'english',t:'We look forward to __________ from you.',o:['hear','hearing','heard','haven heard'],a:1},
-  {id:48,s:'english',t:'The man insisted __________ speaking with the director.',o:['to','from','on','about'],a:2},
-  {id:49,s:'english',t:'We are accustomed __________ your late payments.',o:['to','with','at','of'],a:1},
-  {id:50,s:'english',t:'Students have to desist __________ trading on bed spaces in the hostel.',o:['in','about','for','from'],a:3},
-  {id:51,s:'english',t:'Spoken English may be studied under which two broad headings?',o:['phonetics/listening','speaking/phonology','elocution/speaking','phonology/phonetics'],a:3},
-  {id:52,s:'english',t:'The organs of speech include the following EXCEPT:',o:['The tongue','The lip','The left hemisphere','The hard palate'],a:2},
-  {id:53,s:'english',t:'English speech sounds are divided into how many?',o:['2','26','24','20'],a:2},
-  {id:54,s:'english',t:'The criteria for the description of consonants that gives the division between voice and voiceless sounds is called:',o:['height of the tongue','place of articulation','manner of articulation','state of the glottis'],a:3},
-  {id:55,s:'english',t:'Using the criteria for the description of consonant sounds, /p/ is called:',o:['voice bilabial nasal','voiceless bilabial plosive','voice bilabial plosive','voiceless bilabial nasal'],a:1},
-  {id:56,s:'english',t:'The word "continue" has how many syllables?',o:['1','2','3','4'],a:2},
-  {id:57,s:'english',t:'The syllable structure for the word "dream" is:',o:['CCVC','CCVVC','CCCVV','VCCVV'],a:1},
-  {id:58,s:'english',t:'A __________ is the sound produced with an obstruction of the airstream at one point or the other.',o:['Consonant','constituent','vowel','nasals'],a:0},
-  {id:59,s:'english',t:'Another name for soft palate is:',o:['pharynx','velum','labio-dental','diphthongs'],a:1},
-  {id:60,s:'english',t:'The part of the body responsible for speech production of the /h/ sound is called:',o:['Glottis','uvular','alveolar','velar'],a:0},
-  {id:61,s:'english',t:'[e] and [ð] are examples of __________ sounds.',o:['alveolar','dental','glottal','nasal'],a:1},
-  {id:62,s:'english',t:'Any segment of speech produced with the vocal cords in the state of breathing is called:',o:['voiceless','voice','bilabial','nasal'],a:0},
-  {id:63,s:'english',t:'The glottis is narrowed in the production of which state of the glottis?',o:['voice','voiceless','oral sound','nasal sound'],a:0},
-  {id:64,s:'english',t:'In the production of a consonant sound, the __________ articulator moves.',o:['active','passive','state of the glottis','dental'],a:0},
-  {id:65,s:'english',t:'The __________ articulator is usually the moving one.',o:['passive','active','glottal','velum'],a:1},
-  {id:66,s:'english',t:'The active articulators reside in the __________ part of the mouth.',o:['lower','upper','central','inside'],a:0},
-  {id:67,s:'english',t:'The passive articulators reside in the __________ part of the mouth.',o:['lower','upper','central','inside'],a:1},
-  {id:68,s:'english',t:'The place of articulation is named after the:',o:['the active articulator','passive articulator','the state of the glottis','the place of articulation'],a:1},
-  {id:69,s:'english',t:'English nasal sounds include the following, EXCEPT:',o:['n','m','ŋ','ʌ'],a:3},
-  {id:70,s:'english',t:'The following sounds are fricative sounds, EXCEPT:',o:['t','p','s','z'],a:0},
-  {id:71,s:'english',t:'/I/ and /u/ are examples of __________ vowels.',o:['open','close','central','close'],a:1},
-  {id:72,s:'english',t:'/æ/ and /ɑ:/ are examples of __________ vowels.',o:['open','close','central','close'],a:0},
-  {id:73,s:'english',t:'The following are examples of back vowels, EXCEPT:',o:['u:','u','ɔ:','i'],a:3},
-  {id:74,s:'english',t:'/ʌ/, /ɑ:/, /ɜ:/ and /ə/ are all examples of __________ vowels.',o:['back','front','central','rounded'],a:2},
-  {id:75,s:'english',t:'English pure vowels are how many in number?',o:['20','12','26','44'],a:1},
-  {id:76,s:'english',t:'The following are examples of pure vowels, EXCEPT:',o:['ɑ:','u','ʌ','eə'],a:3},
-  {id:77,s:'english',t:'"fare", "bear" and "bare" are all examples of which diphthong?',o:['eə','ɔɪ','aɪ','aʊ'],a:0},
-  {id:78,s:'english',t:'Alveolar sounds are sounds produced with which passive articulator?',o:['The tongue','The upper lip','The teeth ridge','The nose'],a:0},
-  {id:79,s:'english',t:'One major similarity between nasal and vowel sounds is that:',o:['They are both voice sounds','They are voiceless sounds','They are produced with same articulators','They are rounded vowels'],a:0},
-  {id:80,s:'english',t:'The following are the different places of articulations EXCEPT:',o:['Glottal','Alveolar','dentals','Fricatives'],a:3},
-  {id:81,s:'english',t:'eə, ɔɪ, aɪ and aʊ are all examples of:',o:['monophthongs','diphthongs','vowels','consonants'],a:1},
-  {id:82,s:'english',t:'The shape of the lips is one of the criteria for the description of __________ sounds.',o:['nasals','fricatives','consonants','vowels'],a:3},
-  {id:83,s:'english',t:'IPA is an initial for:',o:['International Phonetic Alphabet','Intercontinental Phonemes Association','International Phonics Academy','International Pronunciation Assessment'],a:0},
-  {id:84,s:'english',t:'Pick the odd one out: oil, boil, dull, boy',o:['oil','boil','dull','boy'],a:2},
-  {id:85,s:'english',t:'The English language is the __________ language of Nigeria.',o:['mother-tongue','first language','traditional','official'],a:3},
-  {id:86,s:'english',t:'Pick out the incorrect statement:',o:['all nasal sounds are voiced','phonetics studies all human sounds','all vowel sounds are voiced','all consonants are voiceless'],a:3},
-  {id:87,s:'english',t:'Select the odd one among these options:',o:['all sounds are speech sounds','phonetics and phonology are levels of linguistics','speech is the secondary function of the speech organs','phonology is the study of specific sounds in a language'],a:0},
-  {id:88,s:'english',t:'Using the sound pattern of English, identify the syllable structure of the word "car":',o:['CVC','VCV','VVC','CV'],a:0},
-  {id:89,s:'english',t:'How many syllables are in the word "multidimensional"?',o:['5','6','1','7'],a:1},
-  {id:90,s:'english',t:'Using the sound pattern of English, identify the syllable structure of the word "man":',o:['CVC','VCV','VVC','CV'],a:0},
-  {id:91,s:'english',t:'The human speech organs include the following, EXCEPT:',o:['The mouth','The tongue','The nose','The ear'],a:3},
-  {id:92,s:'english',t:'Vowels are said to have the following characteristics, EXCEPT:',o:['central','resonant','continuant','nasal'],a:3},
-  {id:93,s:'english',t:'Choose the correct transcription for the word "love":',o:['/love/','/lʌv/','/lɔrv/','/lɒv/'],a:1},
-  {id:94,s:'english',t:'Choose the correct transcription for the word "judge":',o:['/dʒʌndʒ/','/ʤni/','/gorge/','/dʒɔdʒ/'],a:0},
-  {id:95,s:'english',t:'Choose the correct transcription for the word "boy":',o:['/bɔɪ/','/boy/','/boi/','/boj/'],a:0},
-  {id:96,s:'english',t:'Choose the word with same vowel sound as "poor":',o:['sour','tour','zoo','none of the above'],a:1},
-  {id:97,s:'english',t:'Choose the word with same vowel sound as "ride":',o:['fine','buy','lie','all of the above'],a:3},
-  {id:98,s:'english',t:'Pick the odd one out: fail, mail, hear, pale',o:['fail','mail','hear','pale'],a:2},
-  {id:99,s:'english',t:'Pick the odd one out: sun, love, dog, bud',o:['sun','love','dog','bud'],a:2},
-  {id:100,s:'english',t:'Pick the odd one out: bell, bed, mat, met',o:['bell','bed','mat','met'],a:2},
-  {id:101,s:'english',t:'For composition to be effective, the message must be all of these, EXCEPT one:',o:['effectively transmitted','appropriately applied','promptly received','thoroughly regurgitated'],a:3},
-  {id:102,s:'english',t:'One of these is not among the rules of concord:',o:['period','gender','cases','number'],a:0},
-  {id:103,s:'english',t:'In writing good formal compositions, students should avoid all of these, but one:',o:['slang','colloquial expressions','Jargons','clichés'],a:3},
-  {id:104,s:'english',t:'In communication, when a sender uses codes, signs and symbols that are known or familiar to the receiver, this is otherwise called:',o:['mutual intelligibility','diverse communication','various signification','multiple interpretation'],a:0},
-  {id:105,s:'english',t:'One of these is not a principle of formal correspondence:',o:['clarity of expression','simplicity of language','courteous phrasing','sincerity of purpose'],a:3},
-  {id:106,s:'english',t:"All of these are general characteristics of letters: address of the sender, date, address of the receiver, salutation, complimentary close.",o:['true','false','neither true nor false','all of the above'],a:0},
-  {id:107,s:'english',t:'__________ is an example of a semi-formal date in letter writing:',o:['18/10/2024','October 18, 2024','18th October, 2024','18-10-2024'],a:2},
-  {id:108,s:'english',t:"The addressee's address is written only in __________ letters.",o:['formal','informal','semi-formal','all of the above'],a:0},
-  {id:109,s:'english',t:'In letter writing, when punctuation marks are used at the end of each line of the address, it is regarded as:',o:['closed address','open address','marked address','unmarked address'],a:0},
-  {id:110,s:'english',t:'In letter writing, a letter that is addressed to Messers is meant for:',o:['a man','a woman','a firm of partners','both men and women'],a:2},
-  {id:111,s:'english',t:'One of these is not a type of business letters:',o:['enquiry','invitation','communiqué','complaint'],a:2},
-  {id:112,s:'english',t:'A brief account in an outline form written by a person about himself as a supporting document for a specific purpose is a:',o:['curriculum vitae','status symbol','autobiography','memoir'],a:0},
-  {id:113,s:'english',t:'The following, except one, are aspects of the curriculum vitae:',o:['biodata','referees','educational qualifications',"life's experiences"],a:3},
-  {id:114,s:'english',t:'__________ contains and supplies accurate and reliable information or facts about a particular situation, event, issue or work done.',o:['a report','an enquiry','an application','a communiqué'],a:0},
-  {id:115,s:'english',t:'__________ is one of the classifications of reports according to purpose.',o:['oral report','audit report','annual report','detailed report'],a:1},
-  {id:116,s:'english',t:'__________ is not one of the classifications of reports according to circumstances.',o:['routine reports','technical reports','investigative reports','laboratory reports'],a:1},
-  {id:117,s:'english',t:"All of these are Otagburuagu's functional groups of the use of reports, except one:",o:['Information functions','diagnostic functions','prognostic functions','analytical functions'],a:3},
-  {id:118,s:'english',t:'Some of the information sources that could be exploited in preparing for report writing include the following but one:',o:['Interviews','observations','questionnaires','none of the above'],a:3},
-  {id:119,s:'english',t:'__________ is not one of the formats of a detailed schematic report.',o:['membership','association','synopsis','observations'],a:3},
-  {id:120,s:'english',t:'In the structure of a schematic report, one of the following does not clearly define the terms of reference:',o:['The relevant information that is required for achieving the purpose of the report','The time for the report to be written and submitted','The subject matter and the main assignment to be carried out','The season for writing the report'],a:3},
-  {id:121,s:'english',t:'In report writing, investigation procedures include all these but one:',o:['gathering materials','transmission of results','analysis of data','interpretation of information'],a:1},
-  {id:122,s:'english',t:'A good written composition is often assessed through the following criteria: expression, content, organization, mechanical accuracy.',o:['All of the above','none of the above','first and third criteria only','second and forth criteria only'],a:0},
-  {id:123,s:'english',t:'The various types of essay include the following, except one:',o:['Expository essay','article','debate','report'],a:3},
-  {id:124,s:'english',t:'One of the following types of essay is also called an article:',o:['expository essay','reflective essay','narrative essay','descriptive essay'],a:0},
-  {id:125,s:'english',t:'Starting an essay by illustrating the topic with a relevant story is called __________ introduction.',o:['Polemical','explanatory','anecdotal','definitive'],a:2},
-  {id:126,s:'english',t:'Feature is everything in a newspaper or magazine, except news, adverts, editorials, pictures, and cartoons.',o:['All of the above','none of the above','news and editorials only','pictures and cartoons only'],a:0},
-  {id:127,s:'english',t:'While feature writing is the second form of journalistic writing, the first form is:',o:['Report writing','creative writing','news writing','letter writing'],a:2},
-  {id:128,s:'english',t:'All of these but one is a type of feature writing:',o:['The expose','The Brightener','The Column','The Byline'],a:3},
-  {id:129,s:'english',t:'__________ is a small article written as a way of supplying additional or supplementary information about the main news or event in newspapers and magazines.',o:['Side bar','Byline','The Expose','The Brightener'],a:0},
-  {id:130,s:'english',t:'One of these is not among the purposes of feature/article writing:',o:['information','inspiration','entertainment','none of the above'],a:3},
-  {id:131,s:'english',t:'When an essay writer begins his essay with a suitable story from the Bible, this type of introduction is called:',o:['anecdotal introduction','polemical introduction','allusive introduction','definitive introduction'],a:2},
-  {id:132,s:'english',t:'All of these are examples of routine reports, except one:',o:['advertising report','production report','sales report','special report'],a:3},
-  {id:133,s:'english',t:'Academic Project or Long Essay, Dissertation and Thesis fall under __________ category of reports.',o:['routine reports','technical reports','analytical reports','scientific reports'],a:2},
-  {id:134,s:'english',t:'Conference report, progress report, medical report and laboratory report are all examples of:',o:['specific reports','information reports','routine reports','technical reports'],a:3},
-  {id:135,s:'english',t:'__________ does not merely report what happens, but goes a step further to examine the cause(s) and probably the consequence(s) of the happening in a stylish way.',o:['feature story','short story','news story','communique'],a:0},
-  {id:136,s:'english',t:'The primary language skills are so referred because:',o:['they are required to gain entrance into secondary school','they do not require formal instruction for their acquisition and mastery','they are required for travelling abroad','they are acquired at the stage of primary school education'],a:1},
-  {id:137,s:'english',t:'The second broad divisions of language skills are __________ and __________.',o:['conceptual skills and perceptual skills','oppressive skills and repressive skills','receptive skills and expressive skills','suppressive skills and depressive skills'],a:2},
-  {id:138,s:'english',t:'Reading and writing are __________.',o:['learned behaviours','innate at birth','acquired at adolescent stage','learned only by adults'],a:0},
-  {id:139,s:'english',t:'In listening, hunger is an example of __________ defect.',o:['psychological','physiological','sociological','philosophical'],a:1},
-  {id:140,s:'english',t:'Receptive skills are so called because:',o:['they are skills required for receiving visitors','they are skills used by receptionists','through them we receive information and learn from others','other parts of the body receive signals from the brain'],a:2},
-  {id:141,s:'english',t:'__________ is not a type of listening.',o:['effective listening','appreciative listening','attentive listening','authentic listening'],a:3},
-  {id:142,s:'english',t:'__________ forms the basis for all language skills.',o:['Writing','Speaking','Reading','Listening'],a:2},
-  {id:143,s:'english',t:'__________ is not a possible solution to the wrong types of listening.',o:['shut off personal problems','stuff your ears with ear piece','adopt critical listening','judge only what is heard'],a:1},
-  {id:144,s:'english',t:'The three important stages of listening are:',o:['hearing, interpretation and responding','synthesizing, analyzing and feedback','hearing, note taking and revision','hearing, action and reaction'],a:0},
-  {id:145,s:'english',t:'All these except one are the advantages to be derived from possessing efficient listening skills:',o:['expansion of knowledge','development of language facility and vocabulary','evaluation of strong and weak points in arguments','enhanced financial status'],a:3},
-  {id:146,s:'english',t:'Whereas perceptual skill has to do with the skill of perceiving through the senses, conceptual skill refers to the skill of:',o:['reducing passages or texts to concepts','conceptualizing an idea in the mind','conceiving a baby in the womb','All of the above'],a:1},
-  {id:147,s:'english',t:'One of these is not a physiological hindrance to effective listening.',o:['blank brain syndrome','stress','hunger','ill health'],a:0},
-  {id:148,s:'english',t:'__________ is defined as a habit formed and developed into practical ability through conscious, deliberate and persistent effort.',o:['Talent','Skill','Ability','Discipline'],a:1},
-  {id:149,s:'english',t:'__________ is a very essential commodity in formal education, in general, and in tertiary education in particular, and should be organized and utilized very effectively for maximum success.',o:['Money','Talent','Knowledge','Time'],a:3},
-  {id:150,s:'english',t:'One of these is not an example of non-verbal cues in communication.',o:['Word of mouth','Manner of speaking','Attitude of speaking','Frown'],a:0},
-  // ── SECTION B: USE OF LIBRARY (Q151–Q250) ──
-  {id:151,s:'library',t:'The Donald E. U. Ekong Library of the University of Port Harcourt has how many floors?',o:['4','2','3','5'],a:3},
-  {id:152,s:'library',t:'The first point of contact as you enter the Donald E. U. Ekong Library is the __________.',o:['Research Desk','Reading Halls','Registration Desk','Card Collection Point'],a:2},
-  {id:153,s:'library',t:'The Collections of the Donald Ekong Library are over:',o:['2000','3000','5000','8000'],a:3},
-  {id:154,s:'library',t:'Borrowing of books in the library is referred to as:',o:['Checking out','Checking in','Signing out','Signing in'],a:0},
-  {id:155,s:'library',t:'Returning books in the library is referred to as:',o:['Checking out','Checking in','Signing out','Signing in'],a:1},
-  {id:156,s:'library',t:'The Donald Ekong Library is open to all types of users irrespective of their location:',o:['True','False','Maybe','Not stated'],a:1},
-  {id:157,s:'library',t:'The primary purpose of the library is to:',o:['support the university curriculum','provide internet services','provide conducive reading environment','provision of information resources'],a:0},
-  {id:158,s:'library',t:'The World Book and Copyright Day is celebrated on the:',o:['22nd August','23rd April','23rd March','20th March'],a:1},
-  {id:159,s:'library',t:'Who is the father of Librarianship?',o:['Melvin D','Sagattu L','Roland J','Ranganathan'],a:3},
-  {id:160,s:'library',t:'What do we call a librarian in charge of a specific subject in the library?',o:['Librarian','Library Staff','Faculty representative','Subject librarian'],a:3},
-  {id:161,s:'library',t:'Students are allowed to borrow books for how many days?',o:['7 days','14 days','21 days','5 days'],a:1},
-  {id:162,s:'library',t:'Information resources of national importance and interest are acquired by the:',o:['University Libraries','School Libraries','Public Libraries','National Libraries'],a:3},
-  {id:163,s:'library',t:'The problem of space and information explosion has given birth to:',o:['mobile libraries','virtual libraries','Social media pages of libraries','faculty libraries'],a:1},
-  {id:164,s:'library',t:'Libraries in Post-Secondary institutions are referred to as:',o:['University libraries','College libraries','Academic Libraries','Polytechnic libraries'],a:2},
-  {id:165,s:'library',t:'College libraries are examples of:',o:['University libraries','Polytechnic libraries','Special libraries','Academic Libraries'],a:3},
-  {id:166,s:'library',t:"Libraries that serve as official depository house of a country's copyright publications are called:",o:['University Libraries','School Libraries','Public Libraries','National Libraries'],a:3},
-  {id:167,s:'library',t:'Preservation of institutional contents for improved visibility is mostly done by:',o:['Public libraries','University libraries','Academic Libraries','School libraries'],a:2},
-  {id:168,s:'library',t:'Libraries established to cater for the reading needs of its users are called:',o:['University Libraries','Academic Libraries','Public Libraries','School Libraries'],a:2},
-  {id:169,s:'library',t:'The bibliography of all the works in a country is published by the:',o:['University Libraries','School Libraries','Public Libraries','National Libraries'],a:3},
-  {id:170,s:'library',t:'Libraries that contain more of audio-visual and graphic materials are called:',o:['Public Libraries','School Libraries','National Libraries','University Libraries'],a:0},
-  {id:171,s:'library',t:'Libraries established by acts of governments to solve the information needs of users are called:',o:['University Libraries','School Libraries','Public Libraries','National Libraries'],a:3},
-  {id:172,s:'library',t:'ISBN and ISSN in a country are issued by the:',o:['University Libraries','School Libraries','Public Libraries','National Libraries'],a:3},
-  {id:173,s:'library',t:'Every publisher in the country is mandated to drop __ copies of their works with the National Library.',o:['5','2','3','1'],a:2},
-  {id:174,s:'library',t:'The Copies of the works are to be sent to the National Library within how many days?',o:['10','14','21','30'],a:3},
-  {id:175,s:'library',t:'The Federal and State Government are to deposit how many copies of their work with the National Library.',o:['25 and 10 copies','15 and 10 copies','15 copies each','10 copies each'],a:0},
-  {id:176,s:'library',t:'Libraries that are attached to a particular establishment or ministry are called:',o:['School Libraries','Private Libraries','Special Libraries','Community Libraries'],a:2},
-  {id:177,s:'library',t:'One of the stand-out function of special libraries is:',o:['information resources provision','loan services','Document Delivery Services','Reference Services'],a:0},
-  {id:178,s:'library',t:'Libraries supported by the state or local government to serve the needs of its citizens are called:',o:['Community libraries','Special libraries','Public Libraries','National libraries'],a:2},
-  {id:179,s:'library',t:'One of the stand-out function of public libraries is:',o:['Reference services','Inter-library loan service','Internet services','Extension and outreach services'],a:3},
-  {id:180,s:'library',t:'The Queen Elizabeth II Library can be referred to as a:',o:['Private Library','Special Library','Public Library','School Library'],a:2},
-  {id:181,s:'library',t:'The Olusegun Obasanjo Library is found in __ State.',o:['Lagos','Abeokuta','Ogun','Ekiti'],a:2},
-  {id:182,s:'library',t:"The University Librarians office can be found in the __ section of the Library.",o:['Readers Services','Technical Section','Information Services','Administrative Section'],a:3},
-  {id:183,s:'library',t:'Which section of the library handles the processing of books from hard copy to electronic format?',o:['Readers Service','Cataloguing and Classification','Circulation Section','Bindery Section'],a:1},
-  {id:184,s:'library',t:'Registration of library users is handled by which section of the library?',o:['Readers Services','Technical Section','Information Services','Administrative Section'],a:0},
-  {id:185,s:'library',t:'The Library of Congress Classification Scheme was designed by:',o:['Charles Martel','Jerry Rowling','Luis David','James Hanson'],a:3},
-  {id:186,s:'library',t:'The Library of Congress was designed in what year?',o:['1895','1899','1987','1897'],a:3},
-  {id:187,s:'library',t:'The Library of Congress arranged the classes of knowledge into __ classes.',o:['15','23','21','31'],a:2},
-  {id:188,s:'library',t:'The following alphabets are captured in the Library of Congress EXCEPT one:',o:['M','S','O','Z'],a:2},
-  {id:189,s:'library',t:'How many letters are omitted from the Library of Congress Scheme?',o:['6','4','5','8'],a:1},
-  {id:190,s:'library',t:'Dewey Decimal Classification was named after:',o:['Donald Dewey','Mel Dewey','Melvil Dewey','Robert Dewey'],a:2},
-  {id:191,s:'library',t:'The Dewey Decimal Classification arranged the fields of knowledge into how many classes?',o:['8','12','15','10'],a:3},
-  {id:192,s:'library',t:'Which classification Scheme has just Four Volumes?',o:['LC','DDC','UDC','Moyes'],a:1},
-  {id:193,s:'library',t:'What is the full meaning of UDC?',o:['Union Development Classification','Universal Denominator Classification','Uniform Decimal Classification','Universal Decimal Classification'],a:3},
-  {id:194,s:'library',t:'All these are parts of the classification scheme EXCEPT one:',o:['Schedule','Alphabetical Index','Notation','Table of Contents'],a:3},
-  {id:195,s:'library',t:'All these are details of imprints EXCEPT one:',o:['Time of Publication','Date of Publication','Place of Publication','Name of Publisher'],a:0},
-  {id:196,s:'library',t:'What is the full meaning of OPAC?',o:['Online Publication Access Card','Original Public Access Catalogue','Online Public Access Catalogue','Online Preview Access Card'],a:2},
-  {id:197,s:'library',t:'The OPAC provides a user with the following search options EXCEPT for one:',o:['Online Check In and Check Out','Cataloguing of Books','Authors Search','Title Search'],a:1},
-  {id:198,s:'library',t:'The authorities responsible for a publication can be called the following EXCEPT one:',o:['Authors','Editors','Publishers','Writer'],a:3},
-  {id:199,s:'library',t:'A catalogue containing joint holdings of more than one library is called a:',o:['Joint Catalogue','Simple Catalogue','Single Catalogue','Union Catalogue'],a:3},
-  {id:200,s:'library',t:'Catalogue cards are constructed using __ inches cards.',o:['7 by 3','3 by 5','8 by 4','5'],a:1},
-  {id:201,s:'library',t:'Card Catalogue primary has added entries for all the following EXCEPT one:',o:['Publisher','Author','Title','Subject'],a:0},
-  {id:202,s:'library',t:'The Accession number is used to locate the following details of the books EXCEPT one:',o:['Acquisition number','Donor agency','date of donation','format of the book'],a:3},
-  {id:203,s:'library',t:'The American Corner of the University of Port Harcourt provides the following services EXCEPT one:',o:['Education USA Programs','Internet Services','Laptop Loan Services','Checking in and Checking out of books'],a:3},
-  {id:204,s:'library',t:'Digital libraries preserve information resources in which format?',o:['electronic format','virtual format','machine-readable format','online format'],a:0},
-  {id:205,s:'library',t:'Storing of information in the cloud is a highlight of what type of library?',o:['University libraries','School Libraries','Digital Libraries','Academic Libraries'],a:2},
-  {id:206,s:'library',t:'Digital libraries have solved the following problems EXCEPT one:',o:['Resource Depletion','Availability of Resources','Staff Training','Unlimited Access to Information Resources'],a:2},
-  {id:207,s:'library',t:'Which section of the Donald E. U. Ekong Library provides free internet and computer services to undergraduate students?',o:['Reference Section','Elsevier Room','Internet Section','Knowledge Commons'],a:3},
-  {id:208,s:'library',t:'Where was the first library in Nigeria located?',o:['Lagos','Abuja','Enugu','Ibadan'],a:2},
-  {id:209,s:'library',t:'Mixed Notations refers to the use of __ in the library classification.',o:['Numbers and Letters','Capital and Small Letters','Figures and Alphabets','Numbers and Data'],a:0},
-  {id:210,s:'library',t:'ISBN means:',o:['International Serial Book Number','International Subject Bibliography Number','International Standard Book Number','Internet Standard Book Number'],a:2},
-  {id:211,s:'library',t:'The unauthorized use of publication for commercial purpose is:',o:['Piracy','Book Bond','Censorship','Duplication'],a:0},
-  {id:212,s:'library',t:'Libraries that promote independent study to captivate its users are called:',o:['Public Libraries','School Libraries','University Libraries','Special Libraries'],a:0},
-  {id:213,s:'library',t:'Libraries that collect and Preserve literature of National Importance are called:',o:['Public Libraries','School Libraries','University Libraries','National Libraries'],a:3},
-  {id:214,s:'library',t:'Current awareness services to intimate its users of its new collections is done primarily by:',o:['Public Libraries','School Libraries','University Libraries','Special Libraries'],a:3},
-  {id:215,s:'library',t:'__________ are referred to as the "Free for all Libraries".',o:['Public Libraries','School Libraries','University Libraries','Special Libraries'],a:0},
-  {id:216,s:'library',t:'Libraries that serve a very small set of users are called:',o:['Public Libraries','School Libraries','University Libraries','Special Libraries'],a:3},
-  {id:217,s:'library',t:'The Readers Services Division of the Donald Ekong Library has the following sections EXCEPT one:',o:['Registration Desk','Cataloguing and Classification Unit','Reference Unit','Research Desk'],a:1},
-  {id:218,s:'library',t:'According to Ranganathan, Librarianship is guided by __ laws.',o:['6','2','5','4'],a:2},
-  {id:219,s:'library',t:'Class A in the Library of Congress Classification Scheme compiles __ subjects.',o:['History','Music','General Works','Religion'],a:2},
-  {id:220,s:'library',t:'Class K in the Library of Congress Classification Scheme compiles __ subjects.',o:['Philosophy','Law','Science','Medicine'],a:1},
-  {id:221,s:'library',t:'Class R in the Library of Congress Classification Scheme compiles __ subjects.',o:['Philosophy','Law','Science','Medicine'],a:3},
-  {id:222,s:'library',t:'000 in the Dewey Decimal Classification Scheme compiles __ subjects.',o:['Philosophy','Medicine','Computer Science','Music'],a:2},
-  {id:223,s:'library',t:'300 in the Dewey Decimal Classification Scheme compiles __ subjects.',o:['Language','Religion','Social Science','Arts'],a:2},
-  {id:224,s:'library',t:'800 in the Dewey Decimal Classification Scheme compiles __ subjects.',o:['Literature','Medicine','Computer Science','Religion'],a:0},
-  {id:225,s:'library',t:'Number 3 in the Universal Decimal Classification Scheme compiles __ subjects.',o:['Mathematics','Religion','Social Sciences','Music'],a:2},
-  {id:226,s:'library',t:'Number 5 in the Universal Decimal Classification Scheme compiles __ subjects.',o:['Mathematics, Natural Sciences','Geography, History','Science, Computer Science','Vacant'],a:0},
-  {id:227,s:'library',t:'Number 9 in the Universal Decimal Classification Scheme compiles __ subjects.',o:['Philosophy','Religion','Applied Sciences','Geography'],a:3},
-  {id:228,s:'library',t:'__________ are responsible for editing a work of knowledge.',o:['Proofreaders','Authors','Editors','Publishers'],a:2},
-  {id:229,s:'library',t:'The Access point of the library catalogue is called the:',o:['Author','Subject','Heading','Title'],a:2},
-  {id:230,s:'library',t:'The statement of responsibility comprises of the following EXCEPT one:',o:['Author','Editor','Title','Edition'],a:2},
-  {id:231,s:'library',t:'The physical description of the book comprises of the following EXCEPT one:',o:['Pagination','Illustrations','Imprints','Drawings'],a:2},
-  {id:232,s:'library',t:'The Notation in a classification scheme comprises of the following EXCEPT one:',o:['Numbers','Alphabets','Punctuations','Author'],a:3},
-  {id:233,s:'library',t:'__________ is an Alphabetical compilation of names and synonyms in a publication.',o:['Abstracts','Index','Call Marks','Reference'],a:1},
-  {id:234,s:'library',t:'The removal of outdated and old information resources from the library shelves is called:',o:['Sanitation','Weeding','Shelf Reading','Checking out'],a:1},
-  {id:235,s:'library',t:'The Online Dictionary of Library Science defines a digital library as a library housing metadata and digital objects for user consumption:',o:['True','False','Maybe','Not stated'],a:0},
-  {id:236,s:'library',t:'The conversion of hard copy resources to electronic format is called:',o:['Electronic books','Digitization','OPAC','Online Cataloguing'],a:1},
-  {id:237,s:'library',t:'Digital Libraries have solved the following problems EXCEPT one:',o:['247 Access','Geographical limitation','Ease of retrieval','Acquisition of resources'],a:3},
-  {id:238,s:'library',t:'The Library announces new arrivals through which form?',o:['New Arrival Shelf','Orientation','Social Media Post','Notice Board'],a:0},
-  {id:239,s:'library',t:'Which section of the library houses historical documents and information resources?',o:['Reference','Document','Archives','Readers Services'],a:2},
-  {id:240,s:'library',t:'The following are periodicals that can be found in the Library EXCEPT one:',o:['Journal','Magazines','Pamphlets','Newspapers'],a:2},
-  {id:241,s:'library',t:'The following categories of staff can be found in the Library:',o:['Librarians','Library Officers','Support Staff','Minders'],a:3},
-  {id:242,s:'library',t:'Publications that are produced at intervals and continued overtime are called:',o:['Books','Journals','Periodicals','Newspapers'],a:2},
-  {id:243,s:'library',t:'__________ is a tool used for reading by visually impaired users.',o:['Lens','Braille','Audio Visuals','Amplifiers'],a:1},
-  {id:244,s:'library',t:'The Library of Congress Classification Scheme is used mainly in:',o:['Private Libraries','Academic Libraries','Public Libraries','School Libraries'],a:1},
-  {id:245,s:'library',t:'Numbers assigned to books to distinguish them from another book are called:',o:['Call Numbers','Retrieval Numbers','Classification Numbers','Index Numbers'],a:0},
-  {id:246,s:'library',t:'A summary of a publication is called:',o:['Index','Abstract','Bibliography','Reference'],a:1},
-  {id:247,s:'library',t:'A list of references is called:',o:['Index','Abstract','Bibliography','Reference List'],a:3},
-  {id:248,s:'library',t:'The easiest form of information retrieval in a digital library is done using:',o:['Library Catalogue','OPAC','Search Engine','Google'],a:1},
-  {id:249,s:'library',t:'The following are reference materials EXCEPT for one:',o:['Dictionaries','Encyclopedia','Directories','Books'],a:3},
-  {id:250,s:'library',t:'The Bindery unit of the Donald Ekong Library can be found on which floor?',o:['1st Floor','2nd Floor','3rd Floor','Ground Floor'],a:3},
-];
+  <!-- ===========================
+       HERO
+  =========================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">GES 111 Exam Prep · UNIPORT</div>
 
-/* ═══════════════════════════════════
-   LOCAL STORAGE HELPERS
-   ═══════════════════════════════════ */
-const KEY = email => 'gesquiz__' + email.trim().toLowerCase();
+        <h1>Prepare Smarter<br>for GES 111.</h1>
 
-function load(email){
-  try{ const r=localStorage.getItem(KEY(email)); return r?JSON.parse(r):null; }
-  catch(e){ return null; }
-}
-function save(email, data){
-  try{ localStorage.setItem(KEY(email), JSON.stringify(data)); }
-  catch(e){}
-}
+        <p class="hero-sub">
+          PassGES gives Year 1 University of Port Harcourt students targeted past questions, timed CBT practice, and clear textbook summaries — everything needed to walk into the GES 111 exam with confidence.
+        </p>
 
-/* ═══════════════════════════════════
-   APP STATE
-   ═══════════════════════════════════ */
-let USER = null; // {email, name, failedIds:[], bestScore:null, quizCount:0}
-let isSignup = false;
-let selectedSection = 'all';
+        <div class="hero-cta-group">
+          <a href="/app/?mode=demo" class="btn btn-gold">Start Free Practice</a>
+          <a href="#pricing" class="btn btn-outline">Get Full Access</a>
+        </div>
 
-// Quiz session state
-let batch = [];
-let batchIndex = 0;
-let userAnswers = [];  // null = unanswered, number = chosen index
-let timerInterval = null;
-let timeLeft = 0;
-let sessionFailedList = []; // question objects failed this session
+        <p class="hero-demo-note">Free 15-question demo — no sign-up required.</p>
 
-/* ═══════════════════════════════════
-   AUTH
-   ══════════════════════════════���════ */
-function toggleMode(){
-  isSignup = !isSignup;
-  document.getElementById('authTitle').textContent = isSignup ? 'Create Account ✨' : 'Welcome Back 👋';
-  document.getElementById('authSub').textContent = isSignup
-    ? 'Create your free account to save quiz progress.'
-    : 'Sign in with your email to track your progress on this device.';
-  document.getElementById('nameField').style.display = isSignup ? 'block' : 'none';
-  document.getElementById('swTxt').textContent = isSignup ? 'Already registered?' : 'New here?';
-  document.getElementById('swLink').textContent = isSignup ? ' Sign in' : ' Create account';
-  clearErrors();
-}
-
-function clearErrors(){
-  ['emailErr','nameErr'].forEach(id=>{ document.getElementById(id).classList.remove('on'); });
-  ['inEmail','inName'].forEach(id=>{ document.getElementById(id).classList.remove('bad'); });
-}
-
-function doAuth(){
-  clearErrors();
-  const email = document.getElementById('inEmail').value.trim();
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  let ok = true;
-
-  if(!re.test(email)){
-    document.getElementById('emailErr').textContent = 'Please enter a valid email address.';
-    document.getElementById('emailErr').classList.add('on');
-    document.getElementById('inEmail').classList.add('bad');
-    ok = false;
-  }
-
-  if(isSignup){
-    const name = document.getElementById('inName').value.trim();
-    if(!name){
-      document.getElementById('nameErr').classList.add('on');
-      document.getElementById('inName').classList.add('bad');
-      ok = false;
-    }
-    if(!ok) return;
-    const existing = load(email);
-    USER = {
-      email, name,
-      failedIds  : existing ? (existing.failedIds||[])  : [],
-      bestScore  : existing ? (existing.bestScore??null): null,
-      quizCount  : existing ? (existing.quizCount||0)   : 0,
-    };
-    save(email, USER);
-    enterHome();
-  } else {
-    if(!ok) return;
-    const existing = load(email);
-    if(!existing){
-      document.getElementById('emailErr').textContent = 'No account found. Please create an account.';
-      document.getElementById('emailErr').classList.add('on');
-      document.getElementById('inEmail').classList.add('bad');
-      return;
-    }
-    USER = {
-      email,
-      name      : existing.name||email.split('@')[0],
-      failedIds : existing.failedIds||[],
-      bestScore : existing.bestScore??null,
-      quizCount : existing.quizCount||0,
-    };
-    enterHome();
-  }
-}
-
-function doLogout(){
-  USER = null;
-  document.getElementById('inEmail').value = '';
-  document.getElementById('inName').value = '';
-  isSignup = false;
-  document.getElementById('nameField').style.display = 'none';
-  showPage('pLogin');
-}
-
-document.getElementById('inEmail').addEventListener('keydown',e=>{ if(e.key==='Enter') doAuth(); });
-document.getElementById('inName').addEventListener('keydown', e=>{ if(e.key==='Enter') doAuth(); });
-
-/* ═══════════════════════════════════
-   HOME
-   ═══════════════════════════════════ */
-function enterHome(){
-  refreshHome();
-  showPage('pHome');
-}
-
-function refreshHome(){
-  document.getElementById('chipEmail').textContent  = USER.email;
-  document.getElementById('greetName').textContent  = USER.name;
-  document.getElementById('stFail').textContent     = USER.failedIds.length;
-  document.getElementById('stBest').textContent     = USER.bestScore !== null ? USER.bestScore+'%' : '—';
-  document.getElementById('stCount').textContent    = USER.quizCount;
-  updateMaxQ();
-  const hasFails = USER.failedIds.length > 0;
-  document.getElementById('retryBtn').style.display = hasFails ? 'flex' : 'none';
-  document.getElementById('retryCount').textContent = USER.failedIds.length;
-}
-
-function pickSection(sec, el){
-  selectedSection = sec;
-  document.querySelectorAll('.secTab').forEach(t=>t.classList.remove('on'));
-  el.classList.add('on');
-  updateMaxQ();
-}
-
-function updateMaxQ(){
-  const pool = getPool(false);
-  document.getElementById('maxQLabel').textContent = pool.length;
-  const inp = document.getElementById('inQCount');
-  if(parseInt(inp.value) > pool.length) inp.value = pool.length;
-}
-
-function getPool(retryMode){
-  if(retryMode){
-    const fids = new Set(USER.failedIds);
-    return QUESTIONS.filter(q=>fids.has(q.id));
-  }
-  if(selectedSection==='all') return QUESTIONS;
-  return QUESTIONS.filter(q=>q.s===selectedSection);
-}
-
-function goHome(){ refreshHome(); showPage('pHome'); }
-
-/* ═══════════════════════════════════
-   START QUIZ
-   ═══════════════════════════════════ */
-function startQuiz(retryMode){
-  const pool = getPool(retryMode);
-  if(!pool.length){
-    showToast(retryMode ? 'No failed questions saved yet!' : 'No questions available!');
-    return;
-  }
-
-  // Shuffle
-  const shuffled = [...pool].sort(()=>Math.random()-.5);
-
-  const qCount = Math.max(1, Math.min(parseInt(document.getElementById('inQCount').value)||20, shuffled.length));
-  const mins   = Math.max(1, Math.min(180, parseInt(document.getElementById('inTime').value)||20));
-
-  batch        = shuffled.slice(0, qCount);
-  batchIndex   = 0;
-  userAnswers  = new Array(qCount).fill(null);
-  sessionFailedList = [];
-  timeLeft     = mins * 60;
-
-  showPage('pQuiz');
-  renderQuestion();
-  startTimer();
-}
-
-/* ═══════════════════════════════════
-   QUIZ ENGINE
-   ═══════════════════════════════════ */
-const LABELS = ['A','B','C','D'];
-
-function renderQuestion(){
-  const q     = batch[batchIndex];
-  const total = batch.length;
-  const n     = batchIndex + 1;
-
-  document.getElementById('qSection').textContent  = q.s==='english' ? 'Communication English' : 'Use of Library';
-  document.getElementById('qProgress').textContent = `Q ${n} / ${total}`;
-  document.getElementById('progFill').style.width  = ((n-1)/total*100)+'%';
-  document.getElementById('qLabel').innerHTML      = `Q${q.id} <span class="qTagBadge">${q.s==='english'?'English':'Library'}</span>`;
-  document.getElementById('qText').textContent     = q.t;
-
-  document.getElementById('nextBtn').disabled  = true;
-  document.getElementById('nextBtn').textContent = batchIndex===batch.length-1 ? 'Finish Quiz ✓' : 'Next →';
-
-  const grid = document.getElementById('optionsGrid');
-  grid.innerHTML = '';
-  q.o.forEach((opt,i)=>{
-    const btn = document.createElement('button');
-    btn.className = 'optBtn';
-    btn.innerHTML = `<span class="optLetter">${LABELS[i]}</span><span>${opt}</span>`;
-    btn.addEventListener('click', ()=> selectAnswer(i, btn));
-    grid.appendChild(btn);
-  });
-}
-
-function selectAnswer(chosen, clickedBtn){
-  // Prevent answering twice
-  if(userAnswers[batchIndex] !== null) return;
-
-  userAnswers[batchIndex] = chosen;
-  const q    = batch[batchIndex];
-  const btns = document.querySelectorAll('#optionsGrid .optBtn');
-
-  // Disable all
-  btns.forEach(b=>b.disabled=true);
-
-  // Always show correct answer in green
-  btns[q.a].classList.add('correct');
-
-  // If user was wrong, show their pick in red
-  if(chosen !== q.a){
-    clickedBtn.classList.add('wrong');
-    if(!sessionFailedList.find(x=>x.id===q.id)) sessionFailedList.push(q);
-  }
-
-  document.getElementById('nextBtn').disabled = false;
-}
-
-function goNext(){
-  batchIndex++;
-  if(batchIndex >= batch.length){
-    finishQuiz();
-    return;
-  }
-  renderQuestion();
-}
-
-/* ═══════════════════════════════════
-   TIMER
-   ═══════════════════════════════════ */
-function startTimer(){
-  clearInterval(timerInterval);
-  renderTimer();
-  timerInterval = setInterval(()=>{
-    timeLeft--;
-    renderTimer();
-    if(timeLeft<=0){ clearInterval(timerInterval); finishQuiz(); }
-  }, 1000);
-}
-
-function stopTimer(){ clearInterval(timerInterval); }
-
-function renderTimer(){
-  const m   = String(Math.floor(timeLeft/60)).padStart(2,'0');
-  const s   = String(timeLeft%60).padStart(2,'0');
-  const el  = document.getElementById('timerPill');
-  el.textContent = `${m}:${s}`;
-  el.className   = 'timerPill' + (timeLeft<=60?' danger': timeLeft<=180?' warn':'');
-}
-
-function confirmQuit(){
-  if(confirm('Quit this quiz? Your progress will not be saved to your failed list.')){
-    stopTimer();
-    goHome();
-  }
-}
-
-/* ═══════════════════════════════════
-   FINISH QUIZ
-   ═══════════════════════════════════ */
-function finishQuiz(){
-  stopTimer();
-
-  // Count correct — unanswered = wrong
-  let correct = 0;
-  batch.forEach((q,i)=>{
-    if(userAnswers[i]===q.a){
-      correct++;
-    } else {
-      // Add to session failed if not already there
-      if(!sessionFailedList.find(x=>x.id===q.id)) sessionFailedList.push(q);
-    }
-  });
-
-  const total = batch.length;
-  const score = Math.round(correct/total*100);
-
-  // Update persistent failed list:
-  // Remove all questions from this batch, then add back only the ones failed
-  const batchIds       = new Set(batch.map(q=>q.id));
-  const sessionFailIds = new Set(sessionFailedList.map(q=>q.id));
-  const prevFailed     = (USER.failedIds||[]).filter(id=>!batchIds.has(id));
-  USER.failedIds       = [...new Set([...prevFailed, ...sessionFailIds])];
-
-  // Best score
-  if(USER.bestScore===null || score>USER.bestScore) USER.bestScore = score;
-
-  // Quiz count
-  USER.quizCount = (USER.quizCount||0) + 1;
-
-  // Persist
-  save(USER.email, USER);
-
-  // ── UI ──
-  document.getElementById('resCorrect').textContent = correct;
-  document.getElementById('resWrong').textContent   = total - correct;
-  document.getElementById('resScore').textContent   = score + '%';
-
-  let emoji='😅', title='Keep Practicing!';
-  if(score===100){emoji='🏆';title='Perfect Score!';}
-  else if(score>=80){emoji='🔥';title='Excellent!';}
-  else if(score>=60){emoji='💪';title='Good Job!';}
-  else if(score>=40){emoji='📖';title='Almost There!';}
-
-  document.getElementById('resEmoji').textContent = emoji;
-  document.getElementById('resTitle').textContent = title;
-  document.getElementById('resSub').textContent   =
-    `You scored ${score}% — ${correct} correct out of ${total} questions`;
-
-  document.getElementById('retryFromResult').style.display =
-    USER.failedIds.length > 0 ? 'flex' : 'none';
-
-  showPage('pResults');
-}
-
-/* ═══════════════════════════════════
-   CORRECTIONS
-   ═══════════════════════════════════ */
-function showCorrections(){
-  const body = document.getElementById('corrBody');
-  body.innerHTML = '';
-  document.getElementById('corrCount').textContent =
-    sessionFailedList.length === 0 ? '🎉 All correct!' : `${sessionFailedList.length} wrong`;
-
-  if(sessionFailedList.length===0){
-    body.innerHTML=`<div style="text-align:center;padding:50px 20px;color:var(--green);font-size:15px;font-weight:700">
-      🎉 You got everything right in this quiz!
-    </div>`;
-    showPage('pCorr');
-    return;
-  }
-
-  sessionFailedList.forEach((q, idx)=>{
-    const bIdx      = batch.indexOf(q);
-    const userChose = bIdx >= 0 ? userAnswers[bIdx] : null;
-    const correct   = q.a;
-    const unanswered = userChose === null;
-
-    const item = document.createElement('div');
-    item.className = 'corrItem';
-    item.style.animationDelay = (idx*0.04)+'s';
-
-    let html = `
-      <div class="corrTop">
-        <div class="corrQNum">Q${q.id} <span class="corrQTag">${q.s==='english'?'English':'Library'}</span></div>
-        <div class="corrQ">${q.t}</div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>500+</strong>
+            <span>Past questions organised by topic</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3</strong>
+            <span>GES 111 course units covered</span>
+          </div>
+          <div class="hero-stat">
+            <strong>CBT</strong>
+            <span>Timed exam simulation</span>
+          </div>
+        </div>
       </div>
-      <div class="corrOpts">`;
+    </div>
+  </section>
 
-    q.o.forEach((opt,i)=>{
-      let cls = 'cNeutral';
-      if(i===correct) cls = 'cRight';                              // correct answer always green
-      else if(!unanswered && i===userChose) cls = 'cWrong';       // user's wrong pick → red
+  <!-- ===========================
+       FEATURES
+  =========================== -->
+  <section class="features" id="features">
+    <div class="container">
+      <p class="section-label">What's Inside</p>
+      <h2 class="section-heading">Built specifically<br>for GES 111.</h2>
+      <p class="section-sub">Every resource on PassGES is mapped to the GES 111 curriculum — not generic exam prep, but material that matches what your lecturer actually tests.</p>
 
-      html += `
-        <div class="corrOpt ${cls}">
-          <span class="corrLetter">${LABELS[i]}</span>
-          <span>${opt}</span>
-        </div>`;
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Past Questions by Topic</h3>
+          <p>Years of GES 111 exam questions sorted by unit and topic, so you can drill exactly the areas you're weakest in without sifting through everything.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>CBT Practice Mode</h3>
+          <p>Simulate the actual exam environment with timed sessions, automatic scoring, and instant feedback on every answer. Build speed and accuracy before exam day.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h3>Textbook Summaries</h3>
+          <p>Condensed, readable summaries of the key GES 111 textbook content — the concepts, definitions, and ideas that consistently appear in exams.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Performance Tracking</h3>
+          <p>See your score history across topics and practice sessions. Understand where you're improving and what still needs attention before the exam.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Works on Any Device</h3>
+          <p>Use PassGES on your phone, tablet, or laptop. No app to install — open your browser and start practising, wherever you are.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Exam-Focused Content</h3>
+          <p>No filler. Only the material that matters for the GES 111 examination — curated for UNIPORT's Year 1 academic programme.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       HOW IT WORKS
+  =========================== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <p class="section-label">Getting Started</p>
+      <h2 class="section-heading">From zero to exam-ready<br>in four steps.</h2>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Try the free demo</h3>
+          <p>Attempt 15 questions with no account needed.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Choose your plan</h3>
+          <p>Pick Standard Pass or use a coupon for Departmental Pass.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Study and practise</h3>
+          <p>Work through past questions, summaries, and timed CBT sessions.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Walk in confident</h3>
+          <p>Sit your GES 111 exam knowing exactly what to expect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       PRICING
+  =========================== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <p class="section-label">Plans</p>
+      <h2 class="section-heading">Simple, honest pricing.</h2>
+      <p class="section-sub">One-time access — no subscription, no hidden fees. Pay once and prepare for your GES 111 exam.</p>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card featured">
+          <span class="pricing-badge">Most Popular</span>
+          <p class="pricing-plan">Standard Pass</p>
+          <div class="pricing-price">₦1,000</div>
+          <p class="pricing-note">One-time payment · Full access</p>
+
+          <ul class="pricing-features">
+            <li>All past questions, all topics</li>
+            <li>Unlimited CBT practice sessions</li>
+            <li>GES 111 textbook summaries</li>
+            <li>Performance tracking dashboard</li>
+            <li>Access on any device</li>
+          </ul>
+
+          <a href="/app/" class="btn btn-gold" style="width:100%;justify-content:center;">Get Full Access</a>
+        </div>
+
+        <div class="pricing-card">
+          <p class="pricing-plan">Departmental Pass</p>
+          <div class="pricing-price">₦800</div>
+          <p class="pricing-note">With a valid coupon code</p>
+
+          <ul class="pricing-features">
+            <li>Everything in Standard Pass</li>
+            <li>Departmental-specific question sets</li>
+            <li>Department-focused topic weighting</li>
+            <li>Priority content updates</li>
+          </ul>
+
+          <a href="/app/" class="btn btn-outline" style="width:100%;justify-content:center;">Apply Coupon &amp; Access</a>
+          <p class="coupon-hint">A valid coupon code is required at checkout to unlock this price.</p>
+        </div>
+
+      </div>
+
+      <p class="pricing-free-note" style="margin-top:28px;">
+        Not sure yet? <strong>Try the free 15-question demo</strong> — no account or payment required.
+        <br><a href="/app/?mode=demo" style="color:var(--gold);font-weight:600;">Start the demo</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===========================
+       FAQ
+  =========================== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <p class="section-label">Questions</p>
+      <h2 class="section-heading" style="margin-bottom:12px;">Frequently asked.</h2>
+      <p class="section-sub">If your question isn't here, reach out on our contact page.</p>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Is PassGES free to use?
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">You can attempt a free 15-question demo without creating an account or paying anything. Full access to all past questions, CBT sessions, and summaries requires a one-time payment.</p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Is this content specific to UNIPORT's GES 111?
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">Yes. PassGES is built specifically for Year 1 students at the University of Port Harcourt. The past questions, summaries, and CBT content are all mapped to the UNIPORT GES 111 curriculum.</p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How do I get the Departmental Pass coupon?
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">Departmental coupon codes are distributed through your department or through authorised channels. Enter the code at checkout to unlock the ₦800 rate.</p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How long does access last after payment?
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">Access is valid for the current academic session. You'll be able to practise and review content until your GES 111 examination period is complete.</p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Can I use PassGES on my phone?
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">Absolutely. PassGES is fully responsive and works on any smartphone browser — Android or iPhone. No app installation is needed.</p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Are the past questions guaranteed to match the exam?
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">PassGES is a study aid that uses historical GES 111 questions and curated material to help you prepare. While we cannot guarantee specific exam questions, consistent practice with these materials significantly improves your familiarity with the exam format and content areas.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       FOOTER
+  =========================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <span class="nav-logo">Pass<span>GES</span></span>
+          <p>GES 111 exam preparation for University of Port Harcourt Year 1 students.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="/app/?mode=demo">Free Demo</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2025 PassGES. All rights reserved.</p>
+        <p class="footer-disclaimer">
+          PassGES is an independent learning resource and is not affiliated with, endorsed by, or officially connected to the University of Port Harcourt or any of its faculties, departments, or staff.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       SCRIPTS
+  =========================== -->
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('mobileMenu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('open');
     });
 
-    html += `</div>`;
+    // Close mobile menu on link click
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('open'));
+    });
 
-    if(unanswered){
-      html += `<div class="unanswNote">⏰ Time ran out — this question was not answered</div>`;
-    }
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
 
-    item.innerHTML = html;
-    body.appendChild(item);
-  });
+    // Smooth scroll offset for sticky nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        const offset = 72;
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+      });
+    });
+  </script>
 
-  showPage('pCorr');
-}
-
-/* ═══════════════════════════════════
-   UTILITIES
-   ═══════════════════════════════════ */
-function showPage(id){
-  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
-  document.getElementById(id).classList.add('on');
-  window.scrollTo(0,0);
-}
-
-let _toastTimer;
-function showToast(msg){
-  const el = document.getElementById('toastEl');
-  el.textContent = msg;
-  el.classList.add('on');
-  clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(()=>el.classList.remove('on'), 2400);
-}
-</script>
 </body>
 </html>

@@ -1,0 +1,37 @@
+/*
+  PassGES — Design Tokens
+  Shared between landing page (light) and quiz app (dark)
+  ─────────────────────────────────────────────────────────
+*/
+
+/* Landing page palette (light) */
+:root {
+  --pg-navy:       #10294B;
+  --pg-navy-dark:  #0A1E37;
+  --pg-navy-mid:   #1A3A6B;
+  --pg-gold:       #F5B800;
+  --pg-gold-dark:  #D9A400;
+  --pg-white:      #FFFFFF;
+  --pg-off-white:  #F5F7FA;
+
+  --pg-font-heading: 'Nunito', sans-serif;
+  --pg-font-body:    'MADE TOMMY', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --pg-radius-sm: 6px;
+  --pg-radius-md: 12px;
+  --pg-radius-lg: 20px;
+}
+
+/* Quiz app palette (dark) — applied on body[data-theme="dark"] */
+[data-theme="dark"] {
+  --pg-bg:       #0b0b13;
+  --pg-surface:  #12121c;
+  --pg-card:     #181824;
+  --pg-border:   #252535;
+  --pg-accent:   #10294B; /* navy accent in dark mode */
+  --pg-green:    #00dfa2;
+  --pg-red:      #ff6a7c;
+  --pg-yellow:   #ffd166;
+  --pg-text:     #eaeaf5;
+  --pg-muted:    #636380;
+}
