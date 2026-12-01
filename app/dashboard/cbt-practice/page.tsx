@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 
-export default function CBTPracticePage() {
+// Inner component that uses useSearchParams — must be inside <Suspense>
+function CBTPracticeContent() {
   const supabase = createClient()
   const params = useSearchParams()
   const isDemo = params.get('demo') === '1'
@@ -74,5 +75,18 @@ export default function CBTPracticePage() {
         </button>
       </div>
     </main>
+  )
+}
+
+// Outer page wraps the content in Suspense — required by Next.js 14 for useSearchParams
+export default function CBTPracticePage() {
+  return (
+    <Suspense fallback={
+      <div className="loading-screen" style={{ minHeight: 'calc(100vh - 56px)' }}>
+        <div className="spinner" />
+      </div>
+    }>
+      <CBTPracticeContent />
+    </Suspense>
   )
 }
